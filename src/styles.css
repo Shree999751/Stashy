@@ -1150,6 +1150,7 @@ html, body {
 /* Right Main Area with Active Binder Tint Edge */
 .board-main-area {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -1306,8 +1307,12 @@ html, body {
 .view-panel {
   display: none;
   flex: 1;
+  min-height: 0;
+  height: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 24px 28px;
+  overscroll-behavior: contain;
 }
 
 .view-panel.active {

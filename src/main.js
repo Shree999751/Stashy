@@ -1,14 +1,3 @@
-import Lenis from 'lenis';
-import 'lenis/dist/lenis.css';
-
-// Initialize Lenis smooth momentum scrolling
-const lenis = new Lenis({
-  autoRaf: true,
-});
-if (typeof window !== 'undefined') {
-  window.lenis = lenis;
-}
-
 // ==========================================================================
 // STASHY CONTROLLER
 // Pixel-accurate implementation of Stashy desktop application
