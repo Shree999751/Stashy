@@ -1020,18 +1020,18 @@
       <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 w-full lg:w-auto">
         <!-- Windows Download Group with 32-bit & 64-bit options -->
         <div class="relative w-full sm:w-auto group">
-          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit)...')">
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (.zip)...')">
             <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
-            <span id="winBtnText">Windows (64-bit .exe)</span>
+            <span id="winBtnText">Windows (64-bit .zip)</span>
           </a>
-          <!-- Dropdown / Alt Links for 32-bit, zip, and ARM64 -->
+          <!-- Dropdown / Alt Links for .exe installer, 32-bit and ARM64 -->
           <div class="flex items-center justify-center gap-2 mt-1 text-[10px] font-mono font-bold text-charcoal/90">
             <span>Also:</span>
-            <a href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinZipBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading Stashy Portable .zip...')">.zip (Portable)</a>
+            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading .exe installer...')">.exe (Direct)</a>
             <span>•</span>
-            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x86-setup.exe" id="downloadWin32Btn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading Stashy for Windows...')">32-bit (x86)</a>
+            <a href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading 32-bit...')">32-bit (x86)</a>
             <span>•</span>
-            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-arm64.exe" id="downloadWinArmBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading Stashy for Windows (ARM64)...')">ARM64</a>
+            <a href="/downloads/stashy-windows-x64.zip" download="stashy-windows-arm64.zip" id="downloadWinArmBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading ARM64...')">ARM64</a>
           </div>
         </div>
 
