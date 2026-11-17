@@ -15,12 +15,13 @@
       {
         "title": "Stashy — Stash your thought",
         "label": "main",
-        "width": 540,
+        "width": 680,
         "height": 900,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,
         "shadow": false,
+        "skipTaskbar": true,
         "resizable": true
       }
     ],

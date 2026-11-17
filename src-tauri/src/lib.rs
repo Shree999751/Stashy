@@ -525,12 +525,14 @@ fn set_dock_mode(window: tauri::WebviewWindow, mode: String) -> Result<(), Strin
     if let Ok(Some(monitor)) = window.current_monitor() {
         let monitor_size = monitor.size();
         let monitor_pos = monitor.position();
+        let scale = monitor.scale_factor();
         
-        let target_width: u32 = match mode.as_str() {
-            "board" => 1100u32.min(monitor_size.width - 40),
-            "collapsed" => 90,
-            _ => 540u32.min(monitor_size.width),
+        // Use CSS pixels multiplied by monitor scale factor so DPI scaling (125%, 150%) never clips notes
+        let target_css_width: f64 = match mode.as_str() {
+            "board" => 1100.0,
+            _ => 680.0, // 680 CSS px: dock (60px) + note (380px) + 240px safe buffer
         };
+        let target_width = ((target_css_width * scale) as u32).min(monitor_size.width);
         let target_height = monitor_size.height;
         
         let new_x = monitor_pos.x + (monitor_size.width as i32) - (target_width as i32);
@@ -544,6 +546,7 @@ fn set_dock_mode(window: tauri::WebviewWindow, mode: String) -> Result<(), Strin
             x: new_x,
             y: new_y,
         }));
+        let _ = window.set_always_on_top(true);
     }
     Ok(())
 }
@@ -562,8 +565,9 @@ pub fn run() {
                 if let Ok(Some(monitor)) = window.current_monitor() {
                     let monitor_size = monitor.size();
                     let monitor_pos = monitor.position();
+                    let scale = monitor.scale_factor();
                     
-                    let win_width = 540u32.min(monitor_size.width);
+                    let win_width = ((680.0 * scale) as u32).min(monitor_size.width);
                     let win_height = monitor_size.height;
                     let new_x = monitor_pos.x + (monitor_size.width as i32) - (win_width as i32);
                     let new_y = monitor_pos.y;
@@ -576,6 +580,7 @@ pub fn run() {
                         x: new_x,
                         y: new_y,
                     }));
+                    let _ = window.set_always_on_top(true);
                 }
             }
             Ok(())

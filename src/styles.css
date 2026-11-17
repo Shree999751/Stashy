@@ -2562,7 +2562,7 @@ html, body {
 .editor-card {
   position: fixed;
   top: 32px;
-  right: 126px; /* Fixed anchor cleanly beside edge dock */
+  right: 76px; /* Fixed anchor cleanly beside edge dock */
   width: 380px;
   height: 380px;
   min-width: 260px;
@@ -2597,14 +2597,14 @@ html, body {
 /* Positions for editor flyout matching 8 dock positions */
 .dock-edge-right-top .editor-card {
   top: 32px;
-  right: 126px;
+  right: 76px;
   left: auto;
   bottom: auto;
 }
 
 .dock-edge-right-bottom .editor-card {
   bottom: 75px;
-  right: 126px;
+  right: 76px;
   left: auto;
   top: auto;
 }
