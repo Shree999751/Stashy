@@ -537,26 +537,29 @@ fn set_dock_mode(
         let monitor_pos = monitor.position();
         let scale = monitor.scale_factor();
         
-        // Use CSS pixels multiplied by monitor scale factor so DPI scaling (125%, 150%) never clips notes
-        let target_css_width: f64 = match mode.as_str() {
-            "board" => 1200.0,
-            _ => 680.0, // 680 CSS px: dock (60px) + note (380px) + 240px safe buffer
-        };
-        let target_width = ((target_css_width * scale) as u32).min(monitor_size.width);
-        let target_height = monitor_size.height;
-        
         let pos_str = match position {
             Some(p) => p,
             None => get_settings(state).map(|s| s.dock_position).unwrap_or_else(|_| "right-top".into()),
         };
         let is_left = pos_str.contains("left");
         
-        let new_x = if is_left {
-            monitor_pos.x
-        } else {
-            monitor_pos.x + (monitor_size.width as i32) - (target_width as i32)
+        let (target_width, target_height, new_x, new_y) = match mode.as_str() {
+            "board" => {
+                // In board mode: span full monitor width so the 1040px board window is centered with zero clipping
+                (monitor_size.width, monitor_size.height, monitor_pos.x, monitor_pos.y)
+            },
+            _ => {
+                // In dock mode: 680 CSS px hugs the chosen screen edge
+                let w = ((680.0 * scale) as u32).min(monitor_size.width);
+                let h = monitor_size.height;
+                let x = if is_left {
+                    monitor_pos.x
+                } else {
+                    monitor_pos.x + (monitor_size.width as i32) - (w as i32)
+                };
+                (w, h, x, monitor_pos.y)
+            }
         };
-        let new_y = monitor_pos.y;
         
         let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
             width: target_width,

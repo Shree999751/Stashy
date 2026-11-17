@@ -888,10 +888,10 @@ html, body {
 .board-window {
   position: absolute;
   top: 50%;
-  left: calc(50% - 40px);
+  left: 50%;
   transform: translate(-50%, -50%);
   width: 1040px;
-  max-width: 1040px;
+  max-width: 95vw;
   height: 680px;
   max-height: 90vh;
   background: var(--surface-window);
@@ -909,16 +909,6 @@ html, body {
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -48%) scale(0.97);
-}
-
-.dock-edge-left-top .board-window,
-.dock-edge-left-bottom .board-window {
-  left: calc(50% + 25px);
-}
-
-.dock-edge-right-top .board-window,
-.dock-edge-right-bottom .board-window {
-  left: calc(50% - 25px);
 }
 
 /* Left Sidebar */
