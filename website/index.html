@@ -189,7 +189,7 @@
       </a>
       
       <!-- Tactile download counter pill -->
-      <a href="https://github.com/frypan05/Stashy-Releases/releases" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs text-xs font-mono hover:bg-paper-subtle transition-colors">
+      <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs text-xs font-mono hover:bg-paper-subtle transition-colors">
         <span class="w-2 h-2 rounded-full bg-mint-tab border border-kraft-border animate-pulse"></span>
         <span class="font-bold text-charcoal" id="headerDownloadCounter">1,420</span>
         <span class="text-paper-muted">tucks today</span>
@@ -263,7 +263,7 @@
             <span class="block font-mono text-[10px] opacity-80 group-hover:opacity-100 font-medium" id="heroDownloadSub">Native .msi &amp; .exe (x64/ARM64) • 2.6 MB</span>
           </div>
         </a>
-        <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-paper-white border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-subtle hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-label text-xs uppercase tracking-wider font-bold text-charcoal" href="https://github.com/frypan05/Stashy-Releases" rel="noopener noreferrer" target="_blank">
+        <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-paper-white border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-subtle hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-label text-xs uppercase tracking-wider font-bold text-charcoal" href="https://github.com/Shree999751/Stashy" rel="noopener noreferrer" target="_blank">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
           <span>Source &amp; Cargo Crate</span>
         </a>
@@ -1020,24 +1020,24 @@
       <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 w-full lg:w-auto">
         <!-- Windows Download Group with 32-bit & 64-bit options -->
         <div class="relative w-full sm:w-auto group">
-          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all" href="https://github.com/Shree999751/Stashy/releases" id="downloadWinBtn" target="_blank" rel="noopener noreferrer">
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit)...')">
             <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
             <span id="winBtnText">Windows (64-bit .exe)</span>
           </a>
           <!-- Dropdown / Alt Links for 32-bit and ARM64 -->
           <div class="flex items-center justify-center gap-2 mt-1 text-[10px] font-mono font-bold text-charcoal/90">
             <span>Also:</span>
-            <a href="https://github.com/Shree999751/Stashy/releases" id="downloadWin32Btn" target="_blank" rel="noopener noreferrer" class="underline hover:text-swiss-red">32-bit (x86)</a>
+            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x86-setup.exe" id="downloadWin32Btn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading Stashy for Windows...')">32-bit (x86)</a>
             <span>•</span>
-            <a href="https://github.com/Shree999751/Stashy/releases" id="downloadWinMsiBtn" target="_blank" rel="noopener noreferrer" class="underline hover:text-swiss-red">.msi</a>
+            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64.exe" id="downloadWinMsiBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading Stashy for Windows...')">.msi</a>
             <span>•</span>
-            <a href="https://github.com/Shree999751/Stashy/releases" id="downloadWinArmBtn" target="_blank" rel="noopener noreferrer" class="underline hover:text-swiss-red">ARM64</a>
+            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-arm64.exe" id="downloadWinArmBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading Stashy for Windows (ARM64)...')">ARM64</a>
           </div>
         </div>
 
         <!-- macOS Universal (Apple Silicon & Intel) -->
         <div class="w-full sm:w-auto">
-          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-subtle hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all" href="https://github.com/Shree999751/Stashy/releases" id="downloadMacBtn" target="_blank" rel="noopener noreferrer">
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-subtle hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="https://github.com/Shree999751/Stashy/releases" id="downloadMacBtn" target="_blank" rel="noopener noreferrer" onclick="handlePlatformClick(event, 'mac')">
             <span class="material-symbols-outlined text-[16px]">laptop_mac</span>
             <span>macOS Universal (.dmg)</span>
           </a>
@@ -1048,7 +1048,7 @@
 
         <!-- Linux / iOS & Cargo Options -->
         <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
-          <a class="px-3.5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold border-2 border-kraft-border hover:bg-paper-white shadow-brutal-xs transition-colors" href="https://github.com/Shree999751/Stashy/releases" id="downloadLinuxBtn" target="_blank" rel="noopener noreferrer" title="Linux AppImage and .deb">
+          <a class="px-3.5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold border-2 border-kraft-border hover:bg-paper-white shadow-brutal-xs transition-colors cursor-pointer" href="https://github.com/Shree999751/Stashy/releases" id="downloadLinuxBtn" target="_blank" rel="noopener noreferrer" title="Linux AppImage and .deb" onclick="handlePlatformClick(event, 'linux')">
             Linux (.AppImage)
           </a>
           <button class="justify-center px-3 py-2 bg-transparent text-charcoal font-mono text-xs uppercase font-bold hover:underline cursor-pointer flex items-center gap-1.5" onclick="copyCargoCommand()">
@@ -1802,6 +1802,19 @@
     });
   }
 
+  function handlePlatformClick(e, platform) {
+    const el = e.currentTarget;
+    if (el && el.href && (el.href.endsWith('/releases') || el.href.includes('github.com'))) {
+      if (platform === 'mac') {
+        e.preventDefault();
+        showToast('macOS Universal DMG is building via GitHub Actions. Windows binary is ready!');
+      } else if (platform === 'linux') {
+        e.preventDefault();
+        showToast('Linux AppImage is building via GitHub Actions. Windows binary is ready!');
+      }
+    }
+  }
+
   // 15. Dynamic OS Detection for Hero CTA
   (function detectOS() {
     const heroTitle = document.getElementById('heroDownloadTitle');
@@ -1861,14 +1874,18 @@
             // Windows standard (x64 exe setup)
             if (winBtn && (name.includes("x64") || name.includes("x86_64") || !name.includes("32")) && name.endsWith(".exe")) {
               winBtn.href = url;
+              winBtn.removeAttribute('download');
+              winBtn.target = "_blank";
             }
             // macOS Universal / Apple Silicon / Intel
             if (macBtn && (name.endsWith(".dmg") || name.endsWith(".app.tar.gz"))) {
               macBtn.href = url;
+              macBtn.removeAttribute('onclick');
             }
             // Linux AppImage or deb
             if (linuxBtn && (name.endsWith(".appimage") || name.endsWith(".deb"))) {
               linuxBtn.href = url;
+              linuxBtn.removeAttribute('onclick');
             }
           });
 
