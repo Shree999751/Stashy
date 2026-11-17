@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
 use std::sync::Mutex;
-use tauri::State;
+use tauri::{Manager, State};
 use uuid::Uuid;
 use chrono::Utc;
 
@@ -520,6 +520,34 @@ fn get_app_version() -> String {
     "0.1.0".to_string()
 }
 
+#[tauri::command]
+fn set_dock_mode(window: tauri::WebviewWindow, mode: String) -> Result<(), String> {
+    if let Ok(Some(monitor)) = window.current_monitor() {
+        let monitor_size = monitor.size();
+        let monitor_pos = monitor.position();
+        
+        let target_width: u32 = match mode.as_str() {
+            "board" => 1100u32.min(monitor_size.width - 40),
+            "collapsed" => 90,
+            _ => 540u32.min(monitor_size.width),
+        };
+        let target_height = monitor_size.height;
+        
+        let new_x = monitor_pos.x + (monitor_size.width as i32) - (target_width as i32);
+        let new_y = monitor_pos.y;
+        
+        let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
+            width: target_width,
+            height: target_height,
+        }));
+        let _ = window.set_position(tauri::Position::Physical(tauri::PhysicalPosition {
+            x: new_x,
+            y: new_y,
+        }));
+    }
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let default_dir = get_default_notes_dir();
@@ -528,6 +556,29 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .manage(AppState {
             notes_dir: Mutex::new(default_dir),
+        })
+        .setup(|app| {
+            if let Some(window) = app.get_webview_window("main") {
+                if let Ok(Some(monitor)) = window.current_monitor() {
+                    let monitor_size = monitor.size();
+                    let monitor_pos = monitor.position();
+                    
+                    let win_width = 540u32.min(monitor_size.width);
+                    let win_height = monitor_size.height;
+                    let new_x = monitor_pos.x + (monitor_size.width as i32) - (win_width as i32);
+                    let new_y = monitor_pos.y;
+                    
+                    let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
+                        width: win_width,
+                        height: win_height,
+                    }));
+                    let _ = window.set_position(tauri::Position::Physical(tauri::PhysicalPosition {
+                        x: new_x,
+                        y: new_y,
+                    }));
+                }
+            }
+            Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             list_notes,
@@ -549,7 +600,8 @@ pub fn run() {
             delete_pomodoro_task,
             get_sync_dir,
             choose_sync_folder,
-            get_app_version
+            get_app_version,
+            set_dock_mode
         ])
         .run(tauri::generate_context!())
         .expect("error while running Stashy application");

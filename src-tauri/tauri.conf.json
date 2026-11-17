@@ -15,8 +15,8 @@
       {
         "title": "Stashy — Stash your thought",
         "label": "main",
-        "width": 1280,
-        "height": 860,
+        "width": 540,
+        "height": 900,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,
