@@ -390,12 +390,10 @@ fn get_dock_position(state: State<AppState>) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn set_dock_position(pos: String, window: tauri::WebviewWindow, state: State<AppState>) -> Result<(), String> {
+fn set_dock_position(pos: String, state: State<AppState>) -> Result<(), String> {
     let mut s = get_settings(state.clone())?;
-    s.dock_position = pos.clone();
-    save_settings(s, state.clone())?;
-    let _ = set_dock_mode(window, "dock".into(), Some(pos), state);
-    Ok(())
+    s.dock_position = pos;
+    save_settings(s, state)
 }
 
 #[tauri::command]
@@ -541,7 +539,7 @@ fn set_dock_mode(
         
         // Use CSS pixels multiplied by monitor scale factor so DPI scaling (125%, 150%) never clips notes
         let target_css_width: f64 = match mode.as_str() {
-            "board" => 1100.0,
+            "board" => 1200.0,
             _ => 680.0, // 680 CSS px: dock (60px) + note (380px) + 240px safe buffer
         };
         let target_width = ((target_css_width * scale) as u32).min(monitor_size.width);
