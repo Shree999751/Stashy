@@ -431,6 +431,21 @@ function setupEventListeners() {
     }
   });
 
+  // Right-click on dock toggle handle offers quick option to quit
+  dom.dockMenuToggle.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    if (confirm('Quit Stashy?')) {
+      tauriInvoke('exit_app');
+    }
+  });
+
+  const quitBtn = document.getElementById('quitAppBtn');
+  if (quitBtn) {
+    quitBtn.addEventListener('click', () => {
+      tauriInvoke('exit_app');
+    });
+  }
+
   // Quick Add (+) Button on Dock
   dom.dockQuickAddBtn.addEventListener('click', () => {
     createNewNote(activeBinder);

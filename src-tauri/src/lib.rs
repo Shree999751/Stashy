@@ -523,6 +523,11 @@ fn get_app_version() -> String {
 }
 
 #[tauri::command]
+fn exit_app(app_handle: tauri::AppHandle) {
+    app_handle.exit(0);
+}
+
+#[tauri::command]
 fn set_dock_mode(
     window: tauri::WebviewWindow,
     mode: String,
@@ -631,7 +636,8 @@ pub fn run() {
             get_sync_dir,
             choose_sync_folder,
             get_app_version,
-            set_dock_mode
+            set_dock_mode,
+            exit_app
         ])
         .run(tauri::generate_context!())
         .expect("error while running Stashy application");
