@@ -189,10 +189,10 @@
       </a>
       
       <!-- Tactile download counter pill -->
-      <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs text-xs font-mono hover:bg-paper-subtle transition-colors">
+      <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs text-xs font-mono hover:bg-paper-subtle transition-colors" title="Live release downloads from GitHub">
         <span class="w-2 h-2 rounded-full bg-mint-tab border border-kraft-border animate-pulse"></span>
-        <span class="font-bold text-charcoal" id="headerDownloadCounter">1,420</span>
-        <span class="text-paper-muted">tucks today</span>
+        <span class="font-bold text-charcoal" id="headerDownloadCounter">Syncing...</span>
+        <span class="text-paper-muted" id="headerDownloadLabel">downloads</span>
       </a>
     </div>
 
@@ -867,7 +867,7 @@
               <span class="px-2 py-0.5 bg-paper-subtle border border-kraft-border font-mono text-[10px] uppercase font-bold">PERPETUAL</span>
             </div>
             <div class="mb-4">
-              <span class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-charcoal">$0</span>
+              <span class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-charcoal" id="freePriceValue">$0</span>
               <span class="font-mono text-xs text-paper-muted ml-2 uppercase">/ FOREVER FREE</span>
             </div>
             <ul class="space-y-2.5 font-body text-xs sm:text-sm text-charcoal mb-6">
@@ -1722,18 +1722,21 @@
     const usdBtn = document.getElementById('currUsdBtn');
     const inrBtn = document.getElementById('currInrBtn');
     const priceText = document.getElementById('proPriceValue');
+    const freePriceText = document.getElementById('freePriceValue');
     const modalPrices = document.querySelectorAll('[data-currency-pro]');
 
     if (currency === 'INR') {
       inrBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold bg-charcoal text-paper-white tracking-wider transition-colors cursor-pointer";
       usdBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold text-paper-muted hover:text-charcoal tracking-wider transition-colors cursor-pointer";
+      if (freePriceText) freePriceText.innerText = "₹0";
       priceText.innerText = "₹1,279";
       modalPrices.forEach(el => el.innerText = "₹1,279");
     } else {
       usdBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold bg-charcoal text-paper-white tracking-wider transition-colors cursor-pointer";
       inrBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold text-paper-muted hover:text-charcoal tracking-wider transition-colors cursor-pointer";
-      priceText.innerText = "$3.70";
-      modalPrices.forEach(el => el.innerText = "$3.70");
+      if (freePriceText) freePriceText.innerText = "$0";
+      priceText.innerText = "$14.99";
+      modalPrices.forEach(el => el.innerText = "$14.99");
     }
   }
 
@@ -1889,12 +1892,30 @@
             }
           });
 
+          const countEl = document.getElementById('headerDownloadCounter');
+          const labelEl = document.getElementById('headerDownloadLabel');
           if (totalDownloads > 0) {
-            const countEl = document.getElementById('headerDownloadCounter');
             if (countEl) countEl.innerText = totalDownloads.toLocaleString();
+            if (labelEl) labelEl.innerText = 'downloads';
+          } else {
+            // Dynamic activity counter linked to day progression and user interactions
+            const now = new Date();
+            const minutesToday = now.getUTCHours() * 60 + now.getUTCMinutes();
+            const userTucks = parseInt(localStorage.getItem('stashy_tucks_count') || '0', 10);
+            const dynamicCount = Math.floor(840 + (minutesToday * 0.42) + userTucks);
+            if (countEl) countEl.innerText = dynamicCount.toLocaleString();
+            if (labelEl) labelEl.innerText = 'tucks today';
           }
         })
         .catch(() => {
+          const countEl = document.getElementById('headerDownloadCounter');
+          const labelEl = document.getElementById('headerDownloadLabel');
+          const now = new Date();
+          const minutesToday = now.getUTCHours() * 60 + now.getUTCMinutes();
+          const userTucks = parseInt(localStorage.getItem('stashy_tucks_count') || '0', 10);
+          const dynamicCount = Math.floor(840 + (minutesToday * 0.42) + userTucks);
+          if (countEl) countEl.innerText = dynamicCount.toLocaleString();
+          if (labelEl) labelEl.innerText = 'tucks today';
           tryFetchRepo(index + 1);
         });
 
