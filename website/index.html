@@ -986,11 +986,17 @@
         <!-- FAQ 4 -->
         <div class="bg-paper-white border-2 border-kraft-border shadow-brutal-xs">
           <button class="w-full p-4 text-left font-headline font-bold text-sm sm:text-base uppercase flex items-center justify-between text-charcoal hover:bg-paper-subtle transition-colors cursor-pointer" onclick="toggleFaq('faq-4')">
-            <span>Which operating systems are supported?</span>
+            <span>Which operating systems and architectures are supported?</span>
             <span class="material-symbols-outlined font-bold text-lg" id="faq-icon-faq-4">add</span>
           </button>
           <div class="hidden px-4 pb-4 font-body text-xs sm:text-sm text-paper-muted border-t-2 border-kraft-border pt-3 leading-relaxed" id="faq-4">
-            Windows 10/11 (x64/ARM64), macOS Apple Silicon (M1/M2/M3/M4) &amp; Intel, plus Linux via Flatpak, AppImage, and standard Debian packaging. Binaries are self-contained and weigh under 3 MB.
+            Stashy is compiled natively for:
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li><strong>Windows</strong>: 64-bit (x64), 32-bit legacy systems (x86), and ARM64 (Snapdragon/Surface). Both portable setup (<code class="bg-paper-subtle px-1">.exe</code>) and enterprise (<code class="bg-paper-subtle px-1">.msi</code>) installers are provided.</li>
+              <li><strong>macOS</strong>: Universal binary (<code class="bg-paper-subtle px-1">.dmg</code>) natively supporting Apple Silicon (M1/M2/M3/M4) and Intel Core Macs.</li>
+              <li><strong>Linux</strong>: Standalone <code class="bg-paper-subtle px-1">.AppImage</code> and Debian/Ubuntu <code class="bg-paper-subtle px-1">.deb</code> packages.</li>
+              <li><strong>iOS &amp; Mobile</strong>: Notes sync directly to standard Markdown files, making your notes accessible on iPhone/iPad via Obsidian mobile or any iCloud/Git sync client.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -999,27 +1005,57 @@
 
   <!-- CALL TO ACTION / DOWNLOAD STRIP -->
   <section class="w-full py-12 sm:py-16 bg-canary-yellow border-b-2 border-kraft-border" id="download">
-    <div class="site-container flex flex-col lg:flex-row items-center justify-between gap-6">
+    <div class="site-container flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
       <div class="text-left max-w-xl">
         <span class="font-mono text-xs uppercase font-bold text-charcoal tracking-widest">• IMMEDIATE INSTALLATION</span>
         <h2 class="font-headline font-bold text-2xl sm:text-3xl uppercase tracking-tight text-charcoal mt-1 leading-tight">
           Reclaim your cognitive memory.
         </h2>
         <p class="font-body text-xs sm:text-sm text-charcoal/80 mt-1 font-medium">
-          Zero bloat. Zero telemetry. 100% Rust-powered desktop native speed.
+          Zero bloat. Zero telemetry. Handcrafted Rust binaries for Windows (64-bit &amp; 32-bit), macOS Universal, Linux &amp; iOS.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-        <a class="w-full sm:w-auto text-center px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all" href="https://github.com/frypan05/Stashy-Releases/releases" id="downloadMacBtn" target="_blank" rel="noopener noreferrer">
-          Download macOS (.dmg)
-        </a>
-        <a class="w-full sm:w-auto text-center px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-subtle hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all" href="https://github.com/frypan05/Stashy-Releases/releases" id="downloadWinBtn" target="_blank" rel="noopener noreferrer">
-          Download Windows (.msi)
-        </a>
-        <button class="w-full sm:w-auto justify-center px-3.5 py-2 bg-transparent text-charcoal font-mono text-xs uppercase font-bold hover:underline cursor-pointer flex items-center gap-1.5" onclick="copyCargoCommand()">
-          <span>cargo install stashy-cli</span>
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
+
+      <!-- Cross-Platform Download Matrix -->
+      <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 w-full lg:w-auto">
+        <!-- Windows Download Group with 32-bit & 64-bit options -->
+        <div class="relative w-full sm:w-auto group">
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all" href="https://github.com/Shree999751/Stashy/releases" id="downloadWinBtn" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+            <span id="winBtnText">Windows (64-bit .exe)</span>
+          </a>
+          <!-- Dropdown / Alt Links for 32-bit and ARM64 -->
+          <div class="flex items-center justify-center gap-2 mt-1 text-[10px] font-mono font-bold text-charcoal/90">
+            <span>Also:</span>
+            <a href="https://github.com/Shree999751/Stashy/releases" id="downloadWin32Btn" target="_blank" rel="noopener noreferrer" class="underline hover:text-swiss-red">32-bit (x86)</a>
+            <span>•</span>
+            <a href="https://github.com/Shree999751/Stashy/releases" id="downloadWinMsiBtn" target="_blank" rel="noopener noreferrer" class="underline hover:text-swiss-red">.msi</a>
+            <span>•</span>
+            <a href="https://github.com/Shree999751/Stashy/releases" id="downloadWinArmBtn" target="_blank" rel="noopener noreferrer" class="underline hover:text-swiss-red">ARM64</a>
+          </div>
+        </div>
+
+        <!-- macOS Universal (Apple Silicon & Intel) -->
+        <div class="w-full sm:w-auto">
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-subtle hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all" href="https://github.com/Shree999751/Stashy/releases" id="downloadMacBtn" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-[16px]">laptop_mac</span>
+            <span>macOS Universal (.dmg)</span>
+          </a>
+          <div class="text-center mt-1 text-[10px] font-mono text-charcoal/80 font-bold">
+            M1/M2/M3/M4 &amp; Intel
+          </div>
+        </div>
+
+        <!-- Linux / iOS & Cargo Options -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <a class="px-3.5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold border-2 border-kraft-border hover:bg-paper-white shadow-brutal-xs transition-colors" href="https://github.com/Shree999751/Stashy/releases" id="downloadLinuxBtn" target="_blank" rel="noopener noreferrer" title="Linux AppImage and .deb">
+            Linux (.AppImage)
+          </a>
+          <button class="justify-center px-3 py-2 bg-transparent text-charcoal font-mono text-xs uppercase font-bold hover:underline cursor-pointer flex items-center gap-1.5" onclick="copyCargoCommand()">
+            <span>cargo install</span>
+            <span class="material-symbols-outlined text-sm">content_copy</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1782,46 +1818,81 @@
     }
   })();
 
-  // 16. Fetch Live GitHub Releases & Stars
+  // 16. Fetch Live GitHub Releases & Stars across all architectures
   (function fetchGitHubData() {
-    const REPO = "frypan05/Stashy-Releases";
+    const REPOS = ["Shree999751/Stashy", "frypan05/Stashy-Releases"];
     
-    fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
-      .then(res => res.json())
-      .then(release => {
-        if (!release || !release.assets) return;
-        const winBtn = document.getElementById('downloadWinBtn');
-        const macBtn = document.getElementById('downloadMacBtn');
-        
-        let totalDownloads = 0;
-        release.assets.forEach(asset => {
-          totalDownloads += (asset.download_count || 0);
-          const name = asset.name || "";
-          const url = asset.browser_download_url;
-          if (winBtn && /\.(msi|exe)$/i.test(name)) {
-            winBtn.href = url;
+    function tryFetchRepo(index) {
+      if (index >= REPOS.length) return;
+      const repo = REPOS[index];
+      
+      fetch(`https://api.github.com/repos/${repo}/releases/latest`)
+        .then(res => {
+          if (!res.ok) throw new Error("not found");
+          return res.json();
+        })
+        .then(release => {
+          if (!release || !release.assets) return;
+          const winBtn = document.getElementById('downloadWinBtn');
+          const win32Btn = document.getElementById('downloadWin32Btn');
+          const winMsiBtn = document.getElementById('downloadWinMsiBtn');
+          const winArmBtn = document.getElementById('downloadWinArmBtn');
+          const macBtn = document.getElementById('downloadMacBtn');
+          const linuxBtn = document.getElementById('downloadLinuxBtn');
+          
+          let totalDownloads = 0;
+          release.assets.forEach(asset => {
+            totalDownloads += (asset.download_count || 0);
+            const name = (asset.name || "").toLowerCase();
+            const url = asset.browser_download_url;
+
+            // 32-bit Windows installer
+            if (win32Btn && (name.includes("i686") || name.includes("x86") || name.includes("32")) && (name.endsWith(".exe") || name.endsWith(".msi"))) {
+              win32Btn.href = url;
+            }
+            // ARM64 Windows
+            if (winArmBtn && (name.includes("aarch64") || name.includes("arm64")) && name.endsWith(".exe")) {
+              winArmBtn.href = url;
+            }
+            // Windows MSI
+            if (winMsiBtn && name.endsWith(".msi")) {
+              winMsiBtn.href = url;
+            }
+            // Windows standard (x64 exe setup)
+            if (winBtn && (name.includes("x64") || name.includes("x86_64") || !name.includes("32")) && name.endsWith(".exe")) {
+              winBtn.href = url;
+            }
+            // macOS Universal / Apple Silicon / Intel
+            if (macBtn && (name.endsWith(".dmg") || name.endsWith(".app.tar.gz"))) {
+              macBtn.href = url;
+            }
+            // Linux AppImage or deb
+            if (linuxBtn && (name.endsWith(".appimage") || name.endsWith(".deb"))) {
+              linuxBtn.href = url;
+            }
+          });
+
+          if (totalDownloads > 0) {
+            const countEl = document.getElementById('headerDownloadCounter');
+            if (countEl) countEl.innerText = totalDownloads.toLocaleString();
           }
-          if (macBtn && /\.(dmg|pkg)$/i.test(name)) {
-            macBtn.href = url;
-          }
+        })
+        .catch(() => {
+          tryFetchRepo(index + 1);
         });
 
-        if (totalDownloads > 0) {
-          const countEl = document.getElementById('headerDownloadCounter');
-          if (countEl) countEl.innerText = totalDownloads.toLocaleString();
-        }
-      })
-      .catch(() => {});
+      fetch(`https://api.github.com/repos/${repo}`)
+        .then(res => res.json())
+        .then(repoData => {
+          if (repoData && typeof repoData.stargazers_count === 'number') {
+            const starsEl = document.getElementById('githubStarsCounter');
+            if (starsEl) starsEl.innerText = `${repoData.stargazers_count.toLocaleString()} GitHub Stars`;
+          }
+        })
+        .catch(() => {});
+    }
 
-    fetch(`https://api.github.com/repos/${REPO}`)
-      .then(res => res.json())
-      .then(repo => {
-        if (repo && typeof repo.stargazers_count === 'number') {
-          const starsEl = document.getElementById('githubStarsCounter');
-          if (starsEl) starsEl.innerText = `${repo.stargazers_count.toLocaleString()} GitHub Stars`;
-        }
-      })
-      .catch(() => {});
+    tryFetchRepo(0);
   })();
 </script>
 </body>
