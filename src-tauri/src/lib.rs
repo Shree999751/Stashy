@@ -390,10 +390,12 @@ fn get_dock_position(state: State<AppState>) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn set_dock_position(pos: String, state: State<AppState>) -> Result<(), String> {
+fn set_dock_position(pos: String, window: tauri::WebviewWindow, state: State<AppState>) -> Result<(), String> {
     let mut s = get_settings(state.clone())?;
-    s.dock_position = pos;
-    save_settings(s, state)
+    s.dock_position = pos.clone();
+    save_settings(s, state.clone())?;
+    let _ = set_dock_mode(window, "dock".into(), Some(pos), state);
+    Ok(())
 }
 
 #[tauri::command]
@@ -521,7 +523,12 @@ fn get_app_version() -> String {
 }
 
 #[tauri::command]
-fn set_dock_mode(window: tauri::WebviewWindow, mode: String) -> Result<(), String> {
+fn set_dock_mode(
+    window: tauri::WebviewWindow,
+    mode: String,
+    position: Option<String>,
+    state: State<AppState>,
+) -> Result<(), String> {
     if let Ok(Some(monitor)) = window.current_monitor() {
         let monitor_size = monitor.size();
         let monitor_pos = monitor.position();
@@ -535,7 +542,17 @@ fn set_dock_mode(window: tauri::WebviewWindow, mode: String) -> Result<(), Strin
         let target_width = ((target_css_width * scale) as u32).min(monitor_size.width);
         let target_height = monitor_size.height;
         
-        let new_x = monitor_pos.x + (monitor_size.width as i32) - (target_width as i32);
+        let pos_str = match position {
+            Some(p) => p,
+            None => get_settings(state).map(|s| s.dock_position).unwrap_or_else(|_| "right-top".into()),
+        };
+        let is_left = pos_str.contains("left");
+        
+        let new_x = if is_left {
+            monitor_pos.x
+        } else {
+            monitor_pos.x + (monitor_size.width as i32) - (target_width as i32)
+        };
         let new_y = monitor_pos.y;
         
         let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
@@ -567,9 +584,17 @@ pub fn run() {
                     let monitor_pos = monitor.position();
                     let scale = monitor.scale_factor();
                     
+                    let state = app.state::<AppState>();
+                    let settings = get_settings(state).unwrap_or_default();
+                    let is_left = settings.dock_position.contains("left");
+                    
                     let win_width = ((680.0 * scale) as u32).min(monitor_size.width);
                     let win_height = monitor_size.height;
-                    let new_x = monitor_pos.x + (monitor_size.width as i32) - (win_width as i32);
+                    let new_x = if is_left {
+                        monitor_pos.x
+                    } else {
+                        monitor_pos.x + (monitor_size.width as i32) - (win_width as i32)
+                    };
                     let new_y = monitor_pos.y;
                     
                     let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {

@@ -911,6 +911,16 @@ html, body {
   transform: translate(-50%, -48%) scale(0.97);
 }
 
+.dock-edge-left-top .board-window,
+.dock-edge-left-bottom .board-window {
+  left: calc(50% + 25px);
+}
+
+.dock-edge-right-top .board-window,
+.dock-edge-right-bottom .board-window {
+  left: calc(50% - 25px);
+}
+
 /* Left Sidebar */
 .board-sidebar {
   width: 200px;

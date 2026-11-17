@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Ensure board and all notes are closed by default on startup
   if (dom.boardWindow) dom.boardWindow.classList.add('hidden');
   closeEditor();
-  tauriInvoke('set_dock_mode', { mode: 'dock' });
+  tauriInvoke('set_dock_mode', { mode: 'dock', position: settings.dock_position });
 });
 
 function loadLocalState() {
@@ -425,9 +425,9 @@ function setupEventListeners() {
     const isOpening = dom.boardWindow.classList.contains('hidden');
     dom.boardWindow.classList.toggle('hidden');
     if (isOpening) {
-      tauriInvoke('set_dock_mode', { mode: 'board' });
+      tauriInvoke('set_dock_mode', { mode: 'board', position: settings.dock_position });
     } else {
-      tauriInvoke('set_dock_mode', { mode: 'dock' });
+      tauriInvoke('set_dock_mode', { mode: 'dock', position: settings.dock_position });
     }
   });
 
@@ -505,11 +505,11 @@ function setupEventListeners() {
   // Window Controls
   dom.winCloseBtn.addEventListener('click', () => {
     dom.boardWindow.classList.add('hidden');
-    tauriInvoke('set_dock_mode', { mode: 'dock' });
+    tauriInvoke('set_dock_mode', { mode: 'dock', position: settings.dock_position });
   });
   dom.winMinBtn.addEventListener('click', () => {
     dom.boardWindow.classList.add('hidden');
-    tauriInvoke('set_dock_mode', { mode: 'dock' });
+    tauriInvoke('set_dock_mode', { mode: 'dock', position: settings.dock_position });
   });
   dom.winMaxBtn.addEventListener('click', () => {
     dom.boardWindow.classList.toggle('maximized');
@@ -1152,6 +1152,10 @@ function applyDockPosition(pos) {
       c.classList.toggle('active', c.getAttribute('data-pos') === pos);
     });
   }
+
+  const currentMode = dom.boardWindow && !dom.boardWindow.classList.contains('hidden') ? 'board' : 'dock';
+  tauriInvoke('set_dock_mode', { mode: currentMode, position: pos });
+  tauriInvoke('set_dock_position', { pos: pos });
 
   persistState();
   updateSpineScrollIndicator();
