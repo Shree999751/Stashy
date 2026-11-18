@@ -188,11 +188,11 @@
         </div>
       </a>
       
-      <!-- Tactile download counter pill -->
-      <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs text-xs font-mono hover:bg-paper-subtle transition-colors" title="Live release downloads from GitHub">
-        <span class="w-2 h-2 rounded-full bg-mint-tab border border-kraft-border animate-pulse"></span>
-        <span class="font-bold text-charcoal" id="headerDownloadCounter">Syncing...</span>
-        <span class="text-paper-muted" id="headerDownloadLabel">downloads</span>
+      <!-- Tactile release status pill -->
+      <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs text-xs font-mono hover:bg-paper-subtle transition-colors" title="Official GitHub Repository">
+        <span class="w-2 h-2 rounded-full bg-mint-tab border border-kraft-border"></span>
+        <span class="font-bold text-charcoal" id="headerDownloadCounter">v0.1.0</span>
+        <span class="text-paper-muted" id="headerDownloadLabel">release</span>
       </a>
     </div>
 
@@ -704,37 +704,37 @@
           </div>
         </div>
 
-        <!-- Card 4: Voice Stash (Col 4) -->
+        <!-- Card 4: Desktop Pin & Snap to Rail (Col 4) -->
         <div class="lg:col-span-4 bg-paper-white border-2 border-kraft-border p-5 shadow-brutal flex flex-col justify-between">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest font-bold px-2 py-0.5 bg-charcoal text-paper-white">
               SPEC 04
             </span>
-            <h3 class="font-headline font-bold text-lg uppercase tracking-tight text-charcoal mt-2.5 mb-1">Voice Stash Dictation</h3>
+            <h3 class="font-headline font-bold text-lg uppercase tracking-tight text-charcoal mt-2.5 mb-1">Desktop Pin &amp; Snap</h3>
             <p class="font-body text-xs text-paper-muted mb-3 leading-relaxed">
-              Hold mic shortcut to speak. Audio is captured locally and structured into markdown:
+              Detach any note to float freely on your workspace, or unpin to snap flush into the display bezel rail:
             </p>
           </div>
           <div class="bg-paper-subtle border-2 border-kraft-border p-3">
-            <div class="flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-swiss-red animate-ping" id="voiceIndicatorPing"></span>
-                <span class="font-mono text-[9px] text-swiss-red font-bold uppercase" id="voiceIndicatorStatus">AUDIO STREAMING</span>
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5 font-mono text-[9px] font-bold text-charcoal uppercase">
+                <span class="material-symbols-outlined text-[14px] text-swiss-red" id="spec4PinIcon">push_pin</span>
+                <span id="spec4Status">FLOATING ON WORKSPACE</span>
               </div>
-              <button class="px-2 py-0.5 bg-charcoal text-paper-white font-mono text-[9px] uppercase font-bold hover:bg-swiss-red transition-colors border border-kraft-border cursor-pointer" onclick="simulateVoiceDictation()">
-                Cycle Audio
+              <button class="px-2 py-0.5 bg-charcoal text-paper-white font-mono text-[9px] uppercase font-bold hover:bg-canary-yellow hover:text-charcoal transition-colors border border-kraft-border cursor-pointer" onclick="toggleSpec4Pin()">
+                Toggle Pin
               </button>
             </div>
-            <div class="flex items-end gap-1.5 h-5 py-1 border-b border-kraft-border mb-1.5" id="waveformBars">
-              <span class="w-1.5 h-2 bg-charcoal animate-pulse"></span>
-              <span class="w-1.5 h-4 bg-charcoal animate-pulse delay-75"></span>
-              <span class="w-1.5 h-5 bg-swiss-red animate-pulse"></span>
-              <span class="w-1.5 h-3 bg-charcoal animate-pulse delay-100"></span>
-              <span class="w-1.5 h-2 bg-charcoal animate-pulse"></span>
-              <span class="w-1.5 h-4 bg-swiss-red animate-pulse"></span>
-              <span class="w-1.5 h-2 bg-charcoal"></span>
+            <div class="p-2 border-2 border-kraft-border bg-paper-white font-mono text-[11px] transition-all" id="spec4Card">
+              <div class="flex items-center justify-between border-b border-kraft-border pb-1 mb-1">
+                <span class="font-bold text-charcoal" id="spec4Title">SIH Problem Analysis</span>
+                <span class="text-[9px] text-swiss-red font-bold" id="spec4ModeBadge">PINNED</span>
+              </div>
+              <div class="text-[10px] text-paper-muted flex items-center justify-between">
+                <span>Offset: <strong class="text-charcoal" id="spec4Coords">X: 580px, Y: 240px</strong></span>
+                <span class="text-[9px] text-[#737373]" id="spec4SnapLabel">free float</span>
+              </div>
             </div>
-            <p class="font-mono text-[11px] text-charcoal min-h-[30px] leading-snug" id="voiceLiveText">&gt; - [ ] [14:02] Review cargo build flags for target aarch64-apple-darwin</p>
           </div>
         </div>
 
@@ -1078,9 +1078,9 @@
         </div>
       </div>
       <div class="flex items-center gap-3 flex-wrap">
-        <a href="https://github.com/frypan05/Stashy-Releases" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs font-mono text-xs flex items-center gap-1.5 hover:bg-paper-subtle transition-colors">
+        <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs font-mono text-xs flex items-center gap-1.5 hover:bg-paper-subtle transition-colors">
           <span class="material-symbols-outlined text-sm text-swiss-red">star</span>
-          <span class="font-bold" id="githubStarsCounter">4.9k GitHub Stars</span>
+          <span class="font-bold" id="githubStarsCounter">Star on GitHub</span>
         </a>
         <div class="px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs font-mono text-xs flex items-center gap-1.5">
           <span class="w-2 h-2 bg-mint-tab border border-kraft-border"></span>
@@ -1670,19 +1670,38 @@
     showToast(`Binder switched: ${name}`);
   }
 
-  // 10. Voice Dictation Simulation
-  const voiceDemos = [
-    "> - [ ] [14:02] Review cargo build flags for target aarch64-apple-darwin",
-    "> - [x] [14:15] Verify inotify file watch latency on ~/.stashy/notes",
-    "> - [ ] [14:30] Add keyboard shortcut Alt+Space for quick bezel peek",
-    "> - [ ] [14:48] Package Windows installer (.msi) with WiX v4 toolset"
-  ];
-  let voiceIndex = 0;
-  function simulateVoiceDictation() {
-    voiceIndex = (voiceIndex + 1) % voiceDemos.length;
-    const textEl = document.getElementById('voiceLiveText');
-    textEl.innerText = voiceDemos[voiceIndex];
-    showToast("Captured local voice dictation");
+  // 10. SPEC 04 Desktop Pin & Rail Snap Demo
+  let spec4IsPinned = true;
+  function toggleSpec4Pin() {
+    spec4IsPinned = !spec4IsPinned;
+    const pinIcon = document.getElementById('spec4PinIcon');
+    const status = document.getElementById('spec4Status');
+    const modeBadge = document.getElementById('spec4ModeBadge');
+    const coords = document.getElementById('spec4Coords');
+    const snapLabel = document.getElementById('spec4SnapLabel');
+    const card = document.getElementById('spec4Card');
+
+    if (spec4IsPinned) {
+      pinIcon.innerText = "push_pin";
+      pinIcon.className = "material-symbols-outlined text-[14px] text-swiss-red";
+      status.innerText = "FLOATING ON WORKSPACE";
+      modeBadge.innerText = "PINNED";
+      modeBadge.className = "text-[9px] text-swiss-red font-bold";
+      coords.innerText = "X: 580px, Y: 240px";
+      snapLabel.innerText = "free float";
+      card.style.transform = "translate(4px, -2px)";
+      showToast("Spec 04: Pinned note freely to desktop workspace");
+    } else {
+      pinIcon.innerText = "login";
+      pinIcon.className = "material-symbols-outlined text-[14px] text-charcoal";
+      status.innerText = "SNAPPED TO BEZEL RAIL";
+      modeBadge.innerText = "DOCK RAIL";
+      modeBadge.className = "text-[9px] text-charcoal font-bold";
+      coords.innerText = "Right Rail (Snapped)";
+      snapLabel.innerText = "auto-tuck active";
+      card.style.transform = "translate(0, 0)";
+      showToast("Spec 04: Unpinned! Snapped back to screen edge rail");
+    }
   }
 
   // 10b. SPEC 05 Interactive Compact Glance vs Canvas Switcher
@@ -1877,24 +1896,15 @@
             if (countEl) countEl.innerText = totalDownloads.toLocaleString();
             if (labelEl) labelEl.innerText = 'downloads';
           } else {
-            // Dynamic activity counter linked to day progression and user interactions
-            const now = new Date();
-            const minutesToday = now.getUTCHours() * 60 + now.getUTCMinutes();
-            const userTucks = parseInt(localStorage.getItem('stashy_tucks_count') || '0', 10);
-            const dynamicCount = Math.floor(840 + (minutesToday * 0.42) + userTucks);
-            if (countEl) countEl.innerText = dynamicCount.toLocaleString();
-            if (labelEl) labelEl.innerText = 'tucks today';
+            if (countEl) countEl.innerText = 'v0.1.0';
+            if (labelEl) labelEl.innerText = 'release';
           }
         })
         .catch(() => {
           const countEl = document.getElementById('headerDownloadCounter');
           const labelEl = document.getElementById('headerDownloadLabel');
-          const now = new Date();
-          const minutesToday = now.getUTCHours() * 60 + now.getUTCMinutes();
-          const userTucks = parseInt(localStorage.getItem('stashy_tucks_count') || '0', 10);
-          const dynamicCount = Math.floor(840 + (minutesToday * 0.42) + userTucks);
-          if (countEl) countEl.innerText = dynamicCount.toLocaleString();
-          if (labelEl) labelEl.innerText = 'tucks today';
+          if (countEl) countEl.innerText = 'v0.1.0';
+          if (labelEl) labelEl.innerText = 'release';
           tryFetchRepo(index + 1);
         });
 
