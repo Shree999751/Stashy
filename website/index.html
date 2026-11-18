@@ -1015,39 +1015,51 @@
         </p>
       </div>
 
-      <!-- Windows-Only Download Matrix -->
-      <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 w-full lg:w-auto">
-        <!-- Windows 64-bit Primary ZIP -->
-        <div class="w-full sm:w-auto">
-          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit .zip)...')">
+      <!-- Windows-Only Download Matrix: Precision 2x2 Swiss Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
+        <!-- 1. Windows 64-bit Primary ZIP -->
+        <div class="flex flex-col">
+          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit .zip)...')">
             <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
             <span id="winBtnText">Windows (64-Bit .zip)</span>
           </a>
-          <div class="text-center mt-1 text-[10px] font-mono text-charcoal/90 font-bold uppercase">
+          <span class="text-center mt-1 text-[10px] font-mono text-charcoal/80 font-bold uppercase tracking-wider">
             x64 Portable • 1.8 MB
-          </div>
+          </span>
         </div>
 
-        <!-- Windows Setup .exe -->
-        <div class="w-full sm:w-auto">
-          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" onclick="showToast('Downloading Windows Setup (.exe)...')">
+        <!-- 2. Windows Setup .exe -->
+        <div class="flex flex-col">
+          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" onclick="showToast('Downloading Windows Setup (.exe)...')">
             <span class="material-symbols-outlined text-[16px]">install_desktop</span>
             <span>Windows Setup (.exe)</span>
           </a>
-          <div class="text-center mt-1 text-[10px] font-mono text-charcoal/90 font-bold uppercase">
+          <span class="text-center mt-1 text-[10px] font-mono text-charcoal/80 font-bold uppercase tracking-wider">
             Installer • 4.4 MB
-          </div>
+          </span>
         </div>
 
-        <!-- Windows 32-bit & Cargo install -->
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
-          <a class="px-3.5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold border-2 border-kraft-border hover:bg-canary-yellow shadow-brutal-xs transition-colors cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" onclick="showToast('Downloading Windows 32-bit (x86)...')">
-            32-Bit (x86 Ready)
+        <!-- 3. Windows 32-bit Legacy (x86) -->
+        <div class="flex flex-col">
+          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" onclick="showToast('Downloading Windows 32-bit (x86)...')">
+            <span class="material-symbols-outlined text-[16px]">memory</span>
+            <span>Windows 32-Bit (x86)</span>
           </a>
-          <button class="justify-center px-3 py-2 bg-transparent text-charcoal font-mono text-xs uppercase font-bold hover:underline cursor-pointer flex items-center gap-1.5" onclick="copyCargoCommand()">
+          <span class="text-center mt-1 text-[10px] font-mono text-charcoal/80 font-bold uppercase tracking-wider">
+            Legacy Support • 1.8 MB
+          </span>
+        </div>
+
+        <!-- 4. Cargo Install CLI -->
+        <div class="flex flex-col">
+          <button type="button" class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-paper-white hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" onclick="copyCargoCommand()">
+            <span class="material-symbols-outlined text-[16px]">terminal</span>
             <span>cargo install</span>
-            <span class="material-symbols-outlined text-sm">content_copy</span>
+            <span class="material-symbols-outlined text-[14px] text-paper-muted">content_copy</span>
           </button>
+          <span class="text-center mt-1 text-[10px] font-mono text-charcoal/80 font-bold uppercase tracking-wider">
+            crates.io • Terminal CLI
+          </span>
         </div>
       </div>
     </div>
