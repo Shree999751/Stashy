@@ -254,19 +254,19 @@
         Hover to glance, write in Markdown, drift away to auto-tuck into the display bezel. Handcrafted in native Rust for minds that think at lightspeed.
       </p>
 
-      <!-- Action Row: Ready for Windows 64-bit & 32-bit; Waitlist for macOS & Linux -->
+      <!-- Action Row: Ready for Windows 64-bit & 32-bit (Native binaries) -->
       <div class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
         <a class="w-full sm:w-auto group flex items-center justify-center gap-3 px-6 sm:px-7 py-3 bg-charcoal text-paper-white border-2 border-kraft-border shadow-brutal hover:bg-canary-yellow hover:text-charcoal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-xs active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" onclick="showToast('Downloading Stashy for Windows (64-bit)...')">
           <span class="material-symbols-outlined text-xl group-hover:text-charcoal text-canary-yellow">desktop_windows</span>
           <div class="text-left">
             <span class="block font-label text-xs sm:text-sm uppercase tracking-wider font-bold">Download for Windows</span>
-            <span class="block font-mono text-[10px] opacity-80 group-hover:opacity-100 font-medium">Native 64-bit &amp; 32-bit (x86) Ready • 1.8 MB</span>
+            <span class="block font-mono text-[10px] opacity-80 group-hover:opacity-100 font-medium">Native 64-bit Portable (.zip) • 1.8 MB</span>
           </div>
         </a>
-        <button type="button" onclick="openWaitlistModal('macOS, Linux &amp; iOS')" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-paper-white border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-label text-xs uppercase tracking-wider font-bold text-charcoal cursor-pointer">
-          <span class="material-symbols-outlined text-base text-swiss-red">notifications_active</span>
-          <span>macOS, Linux &amp; iOS Waitlist</span>
-        </button>
+        <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" onclick="showToast('Downloading Windows installer (.exe)...')" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-paper-white border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-label text-xs uppercase tracking-wider font-bold text-charcoal cursor-pointer">
+          <span class="material-symbols-outlined text-base text-charcoal">install_desktop</span>
+          <span>Windows Installer (.exe)</span>
+        </a>
       </div>
 
       <!-- WORKSTATION CANVAS: Clean, responsive desktop terminal with live dock sticky -->
@@ -393,7 +393,7 @@
         </div>
         <div class="font-mono text-xs text-paper-muted flex items-center gap-2 bg-paper-white px-3 py-1.5 border-2 border-kraft-border self-start md:self-auto shadow-brutal-xs">
           <span class="w-2 h-2 bg-mint-tab border border-kraft-border"></span>
-          <span>APPLE M3 MAX • LINUX KERNEL 6.8 • AUDITED 2026</span>
+          <span>WINDOWS 11 / 10 • RUST KERNEL ENGINE • AUDITED 2026</span>
         </div>
       </div>
 
@@ -960,7 +960,7 @@
             <span class="material-symbols-outlined font-bold text-lg" id="faq-icon-faq-1">add</span>
           </button>
           <div class="hidden px-4 pb-4 font-body text-xs sm:text-sm text-paper-muted border-t-2 border-kraft-border pt-3 leading-relaxed" id="faq-1">
-            Your notes exist as pure plain-text <code class="bg-paper-subtle px-1 py-0.5 border border-kraft-border font-mono text-xs text-swiss-red font-bold">.md</code> files located in <code class="bg-paper-subtle px-1 py-0.5 border border-kraft-border font-mono text-xs">~/.stashy/notes/</code> on macOS/Linux and <code class="bg-paper-subtle px-1 py-0.5 border border-kraft-border font-mono text-xs">%USERPROFILE%\.stashy\notes\</code> on Windows. Zero cloud databases, zero proprietary locking.
+            Your notes exist as pure plain-text <code class="bg-paper-subtle px-1 py-0.5 border border-kraft-border font-mono text-xs text-swiss-red font-bold">.md</code> files located in <code class="bg-paper-subtle px-1 py-0.5 border border-kraft-border font-mono text-xs">%USERPROFILE%\.stashy\notes\</code> on Windows. Zero cloud databases, zero proprietary locking.
           </div>
         </div>
         <!-- FAQ 2 -->
@@ -990,12 +990,11 @@
             <span class="material-symbols-outlined font-bold text-lg" id="faq-icon-faq-4">add</span>
           </button>
           <div class="hidden px-4 pb-4 font-body text-xs sm:text-sm text-paper-muted border-t-2 border-kraft-border pt-3 leading-relaxed" id="faq-4">
-            Stashy is compiled natively for:
+            Stashy is compiled natively for Windows:
             <ul class="list-disc pl-5 mt-2 space-y-1">
-              <li><strong>Windows</strong>: 64-bit (x64), 32-bit legacy systems (x86), and ARM64 (Snapdragon/Surface). Both portable setup (<code class="bg-paper-subtle px-1">.exe</code>) and enterprise (<code class="bg-paper-subtle px-1">.msi</code>) installers are provided.</li>
-              <li><strong>macOS</strong>: Universal binary (<code class="bg-paper-subtle px-1">.dmg</code>) natively supporting Apple Silicon (M1/M2/M3/M4) and Intel Core Macs.</li>
-              <li><strong>Linux</strong>: Standalone <code class="bg-paper-subtle px-1">.AppImage</code> and Debian/Ubuntu <code class="bg-paper-subtle px-1">.deb</code> packages.</li>
-              <li><strong>iOS &amp; Mobile</strong>: Notes sync directly to standard Markdown files, making your notes accessible on iPhone/iPad via Obsidian mobile or any iCloud/Git sync client.</li>
+              <li><strong>Windows 11 &amp; 10 (64-bit x64)</strong>: Full native high-DPI acrylic edge-docking performance. Portable ZIP and standalone setup installer.</li>
+              <li><strong>Windows 32-bit (x86)</strong>: Legacy PC architecture support.</li>
+              <li><strong>Stashy CLI</strong>: Direct terminal utility via <code class="bg-paper-subtle px-1">cargo install stashy-cli</code>.</li>
             </ul>
           </div>
         </div>
@@ -1012,43 +1011,39 @@
           Reclaim your cognitive memory.
         </h2>
         <p class="font-body text-xs sm:text-sm text-charcoal/80 mt-1 font-medium">
-          Zero bloat. Zero telemetry. Handcrafted Rust binaries ready now for Windows (64-bit &amp; 32-bit). macOS, Linux &amp; iOS waitlist open.
+          Zero bloat. Zero telemetry. Handcrafted Rust binaries ready now for Windows (64-bit &amp; 32-bit).
         </p>
       </div>
 
-      <!-- Cross-Platform Download Matrix -->
+      <!-- Windows-Only Download Matrix -->
       <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 w-full lg:w-auto">
-        <!-- Windows Download Group with 64-bit & 32-bit ready options -->
-        <div class="relative w-full sm:w-auto group">
-          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit)...')">
+        <!-- Windows 64-bit Primary ZIP -->
+        <div class="w-full sm:w-auto">
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit .zip)...')">
             <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
             <span id="winBtnText">Windows (64-Bit .zip)</span>
           </a>
-          <!-- Direct Links for 64-bit exe and 32-bit (x86) -->
-          <div class="flex items-center justify-center gap-2 mt-1 text-[10px] font-mono font-bold text-charcoal/90">
-            <span>Also:</span>
-            <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading .exe installer...')">.exe (Direct)</a>
-            <span>•</span>
-            <a href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" class="underline hover:text-swiss-red cursor-pointer" onclick="showToast('Downloading 32-bit (x86)...')">32-bit (x86 Ready)</a>
+          <div class="text-center mt-1 text-[10px] font-mono text-charcoal/90 font-bold uppercase">
+            x64 Portable • 4.2 MB
           </div>
         </div>
 
-        <!-- macOS Waitlist Button -->
+        <!-- Windows Setup .exe -->
         <div class="w-full sm:w-auto">
-          <button type="button" class="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow transition-all cursor-pointer" onclick="openWaitlistModal('macOS')">
-            <span class="material-symbols-outlined text-[16px]">laptop_mac</span>
-            <span>macOS Universal (Waitlist)</span>
-          </button>
-          <div class="text-center mt-1 text-[10px] font-mono text-paper-muted font-bold uppercase">
-            M1-M4 &amp; Intel • Waitlist
+          <a class="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" onclick="showToast('Downloading Windows Setup (.exe)...')">
+            <span class="material-symbols-outlined text-[16px]">install_desktop</span>
+            <span>Windows Setup (.exe)</span>
+          </a>
+          <div class="text-center mt-1 text-[10px] font-mono text-charcoal/90 font-bold uppercase">
+            Installer • Direct
           </div>
         </div>
 
-        <!-- Linux & iOS Waitlist Options -->
+        <!-- Windows 32-bit & Cargo install -->
         <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
-          <button type="button" class="px-3.5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold border-2 border-kraft-border hover:bg-canary-yellow shadow-brutal-xs transition-colors cursor-pointer" onclick="openWaitlistModal('Linux &amp; iOS')">
-            Linux &amp; iOS (Waitlist)
-          </button>
+          <a class="px-3.5 py-2.5 bg-paper-subtle text-charcoal font-label text-xs uppercase font-bold border-2 border-kraft-border hover:bg-canary-yellow shadow-brutal-xs transition-colors cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" onclick="showToast('Downloading Windows 32-bit (x86)...')">
+            32-Bit (x86 Ready)
+          </a>
           <button class="justify-center px-3 py-2 bg-transparent text-charcoal font-mono text-xs uppercase font-bold hover:underline cursor-pointer flex items-center gap-1.5" onclick="copyCargoCommand()">
             <span>cargo install</span>
             <span class="material-symbols-outlined text-sm">content_copy</span>
@@ -1181,66 +1176,6 @@
         Cancel
       </button>
     </div>
-  </div>
-</div>
-
-<!-- PLATFORM WAITLIST MODAL (macOS, LINUX & iOS) -->
-<div id="waitlistModal" class="gateway-modal-backdrop" aria-hidden="true">
-  <div class="bg-paper-white border-4 border-kraft-border shadow-brutal-xl max-w-md w-full p-6 sm:p-8 text-charcoal relative">
-    <button type="button" class="absolute top-4 right-4 w-7 h-7 border-2 border-kraft-border bg-paper-subtle flex items-center justify-center font-bold text-charcoal hover:bg-swiss-red hover:text-paper-white transition-colors cursor-pointer" onclick="closeWaitlistModal()" aria-label="Close modal">&times;</button>
-    
-    <div class="flex items-center gap-2 mb-2">
-      <span class="w-2.5 h-2.5 bg-canary-yellow border border-kraft-border inline-block"></span>
-      <span class="font-mono text-xs uppercase tracking-widest text-paper-muted font-bold">EARLY ACCESS QUEUE</span>
-    </div>
-    <h3 class="font-headline font-bold text-2xl uppercase tracking-tight text-charcoal" id="waitlistModalTitle">Join the Waitlist</h3>
-    <p class="font-body text-xs text-paper-muted mt-1 mb-5">
-      Windows 64-bit and 32-bit (x86) builds are available now. Be first to test native macOS (Apple Silicon M1-M4 &amp; Intel), Linux (.AppImage / .deb), and iOS builds when they drop.
-    </p>
-
-    <form onsubmit="handleWaitlistSubmit(event)">
-      <!-- Platform selector checkboxes -->
-      <div class="space-y-2 mb-5">
-        <label class="flex items-center justify-between p-2.5 border-2 border-kraft-border bg-paper-subtle hover:bg-canary-yellow/20 cursor-pointer">
-          <div class="flex items-center gap-2">
-            <input type="checkbox" name="waitlistPlatform" value="macOS" checked class="accent-charcoal h-4 w-4" />
-            <span class="font-label text-xs uppercase font-bold">macOS (M1-M4 &amp; Intel DMG)</span>
-          </div>
-          <span class="font-mono text-[9px] bg-paper-white px-1.5 py-0.5 border border-kraft-border font-bold">Q2 2026</span>
-        </label>
-        <label class="flex items-center justify-between p-2.5 border-2 border-kraft-border bg-paper-subtle hover:bg-canary-yellow/20 cursor-pointer">
-          <div class="flex items-center gap-2">
-            <input type="checkbox" name="waitlistPlatform" value="Linux" checked class="accent-charcoal h-4 w-4" />
-            <span class="font-label text-xs uppercase font-bold">Linux (AppImage / Flatpak / DEB)</span>
-          </div>
-          <span class="font-mono text-[9px] bg-paper-white px-1.5 py-0.5 border border-kraft-border font-bold">Q2 2026</span>
-        </label>
-        <label class="flex items-center justify-between p-2.5 border-2 border-kraft-border bg-paper-subtle hover:bg-canary-yellow/20 cursor-pointer">
-          <div class="flex items-center gap-2">
-            <input type="checkbox" name="waitlistPlatform" value="iOS" checked class="accent-charcoal h-4 w-4" />
-            <span class="font-label text-xs uppercase font-bold">iOS Companion Widget</span>
-          </div>
-          <span class="font-mono text-[9px] bg-paper-white px-1.5 py-0.5 border border-kraft-border font-bold">BETA</span>
-        </label>
-      </div>
-
-      <!-- Email Input -->
-      <div class="mb-5">
-        <label class="block font-label text-xs uppercase font-bold mb-1.5" for="waitlistEmail">Your Email Address</label>
-        <input type="email" id="waitlistEmail" placeholder="you@domain.com" class="w-full p-2.5 border-2 border-kraft-border bg-paper-white font-mono text-xs focus:bg-canary-yellow/10 focus:outline-none focus:border-swiss-red" required />
-        <span class="block font-mono text-[10px] text-paper-muted mt-1">We will send a single ping with your direct download link when ready. No marketing spam.</span>
-      </div>
-
-      <!-- Submit Actions -->
-      <div class="flex items-center gap-3">
-        <button type="submit" class="flex-1 py-3 bg-charcoal text-paper-white border-2 border-kraft-border font-label text-xs uppercase tracking-wider font-bold hover:bg-canary-yellow hover:text-charcoal transition-all shadow-brutal-sm cursor-pointer">
-          Notify Me at Launch
-        </button>
-        <button type="button" class="py-3 px-4 bg-paper-subtle text-charcoal border-2 border-kraft-border font-label text-xs uppercase font-bold hover:bg-paper-white transition-all cursor-pointer" onclick="closeWaitlistModal()">
-          Dismiss
-        </button>
-      </div>
-    </form>
   </div>
 </div>
 
@@ -1811,7 +1746,7 @@
     }
   }
 
-  // 13. Payment Gateway Modal & Waitlist Modal
+  // 13. Payment Gateway Modal
   function openGatewayModal() {
     const modal = document.getElementById('gatewayModal');
     modal.classList.add('active');
@@ -1845,59 +1780,6 @@
     }
   }
 
-  // Waitlist Modal Functions
-  function openWaitlistModal(platform) {
-    const modal = document.getElementById('waitlistModal');
-    const titleEl = document.getElementById('waitlistModalTitle');
-    if (platform && titleEl) {
-      titleEl.innerText = `Join ${platform} Waitlist`;
-    }
-    if (modal) {
-      modal.classList.add('active');
-      modal.setAttribute('aria-hidden', 'false');
-    }
-  }
-
-  function closeWaitlistModal() {
-    const modal = document.getElementById('waitlistModal');
-    if (modal) {
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  const waitlistModalEl = document.getElementById('waitlistModal');
-  if (waitlistModalEl) {
-    waitlistModalEl.addEventListener('click', function(e) {
-      if (e.target === this) {
-        closeWaitlistModal();
-      }
-    });
-  }
-
-  function handleWaitlistSubmit(e) {
-    e.preventDefault();
-    const emailInput = document.getElementById('waitlistEmail');
-    const email = emailInput ? emailInput.value : '';
-    if (!email || !email.includes('@')) {
-      alert('Please enter a valid email address.');
-      return;
-    }
-    const checked = Array.from(document.querySelectorAll('#waitlistModal input[name="waitlistPlatform"]:checked')).map(cb => cb.value);
-    const platforms = checked.length > 0 ? checked.join(', ') : 'macOS / Linux / iOS';
-    
-    // Save locally
-    try {
-      const stored = JSON.parse(localStorage.getItem('stashy_waitlist_signups') || '[]');
-      stored.push({ email, platforms, timestamp: new Date().toISOString() });
-      localStorage.setItem('stashy_waitlist_signups', JSON.stringify(stored));
-    } catch(err) {}
-
-    closeWaitlistModal();
-    if (emailInput) emailInput.value = '';
-    showToast(`You're on the list! We'll email ${email} when ${platforms} is ready.`);
-  }
-
   // 14. Clipboard Copy & Toast
   let toastTimer;
   function showToast(msg) {
@@ -1923,43 +1805,17 @@
     });
   }
 
-  function handlePlatformClick(e, platform) {
-    const el = e.currentTarget;
-    if (el && el.href && (el.href.endsWith('/releases') || el.href.includes('github.com'))) {
-      if (platform === 'mac') {
-        e.preventDefault();
-        openWaitlistModal('macOS');
-      } else if (platform === 'linux') {
-        e.preventDefault();
-        openWaitlistModal('Linux');
-      } else if (platform === 'ios') {
-        e.preventDefault();
-        openWaitlistModal('iOS');
-      }
-    }
-  }
-
-  // 15. Dynamic OS Detection for Hero CTA (Windows 64-bit & 32-bit ready, others waitlist)
+  // 15. OS Detection for Hero CTA (Windows Native)
   (function detectOS() {
     const heroTitle = document.getElementById('heroDownloadTitle');
     const heroSub = document.getElementById('heroDownloadSub');
-    const isMac = /Macintosh|Mac OS X/i.test(navigator.userAgent);
-    const isWin = /Windows/i.test(navigator.userAgent);
-    const isLinux = /Linux/i.test(navigator.userAgent);
-
-    if (isWin && heroTitle && heroSub) {
+    if (heroTitle && heroSub) {
       heroTitle.innerText = "Download for Windows";
       heroSub.innerText = "Windows 64-bit & 32-bit (x86) Ready • Zero Config";
-    } else if (isMac && heroTitle && heroSub) {
-      heroTitle.innerText = "Windows Ready • Join macOS Waitlist";
-      heroSub.innerText = "Windows (x64/x32) ready now • macOS Apple Silicon/Intel in beta";
-    } else if (isLinux && heroTitle && heroSub) {
-      heroTitle.innerText = "Windows Ready • Join Linux Waitlist";
-      heroSub.innerText = "Windows (x64/x32) ready now • Linux AppImage/deb in beta";
     }
   })();
 
-  // 16. Fetch Live GitHub Releases & Stars across all architectures
+  // 16. Fetch Live GitHub Releases & Stars
   (function fetchGitHubData() {
     const REPOS = ["Shree999751/Stashy", "frypan05/Stashy-Releases"];
     
@@ -1978,8 +1834,6 @@
           const win32Btn = document.getElementById('downloadWin32Btn');
           const winMsiBtn = document.getElementById('downloadWinMsiBtn');
           const winArmBtn = document.getElementById('downloadWinArmBtn');
-          const macBtn = document.getElementById('downloadMacBtn');
-          const linuxBtn = document.getElementById('downloadLinuxBtn');
           
           let totalDownloads = 0;
           release.assets.forEach(asset => {
@@ -1988,7 +1842,7 @@
             const url = asset.browser_download_url;
 
             // 32-bit Windows installer
-            if (win32Btn && (name.includes("i686") || name.includes("x86") || name.includes("32")) && (name.endsWith(".exe") || name.endsWith(".msi"))) {
+            if (win32Btn && (name.includes("i686") || name.includes("x86") || name.includes("32")) && (name.endsWith(".exe") || name.endsWith(".msi") || name.endsWith(".zip"))) {
               win32Btn.href = url;
             }
             // ARM64 Windows
@@ -1999,21 +1853,9 @@
             if (winMsiBtn && name.endsWith(".msi")) {
               winMsiBtn.href = url;
             }
-            // Windows standard (x64 exe setup)
-            if (winBtn && (name.includes("x64") || name.includes("x86_64") || !name.includes("32")) && name.endsWith(".exe")) {
+            // Windows standard (x64 exe setup or zip)
+            if (winBtn && (name.includes("x64") || name.includes("x86_64") || !name.includes("32")) && (name.endsWith(".exe") || name.endsWith(".zip"))) {
               winBtn.href = url;
-              winBtn.removeAttribute('download');
-              winBtn.target = "_blank";
-            }
-            // macOS Universal / Apple Silicon / Intel
-            if (macBtn && (name.endsWith(".dmg") || name.endsWith(".app.tar.gz"))) {
-              macBtn.href = url;
-              macBtn.removeAttribute('onclick');
-            }
-            // Linux AppImage or deb
-            if (linuxBtn && (name.endsWith(".appimage") || name.endsWith(".deb"))) {
-              linuxBtn.href = url;
-              linuxBtn.removeAttribute('onclick');
             }
           });
 
