@@ -253,11 +253,11 @@ function loadLocalState() {
     persistState();
   }
 
-  // Purge any stale customPosition from unpinned notes so default position and size are pristine
+  // Purge any stale customPosition so default position and size snap cleanly to the screen edge dock
   if (Array.isArray(notes)) {
     let touched = false;
     notes.forEach(n => {
-      if (!n.pinned && n.customPosition) {
+      if (n.customPosition) {
         delete n.customPosition;
         touched = true;
       }
@@ -679,6 +679,11 @@ function setupEventListeners() {
       if (note) {
         note.pinned = !note.pinned;
         dom.editorPinBtn.style.opacity = note.pinned ? '1' : '0.5';
+        if (!note.pinned) {
+          // Snap back to dock when unpinned
+          delete note.customPosition;
+          resetEditorCardPosition();
+        }
         persistState();
         renderNotesGridAndList();
         renderDockTabs();
@@ -1992,6 +1997,7 @@ function resetEditorCardPosition() {
   card.style.bottom = '';
   card.style.width = '';
   card.style.height = '';
+  if (dom.editorPinBtn) dom.editorPinBtn.style.opacity = '0.5';
   if (dom.editorCompactBtn) {
     dom.editorCompactBtn.textContent = '↕';
     dom.editorCompactBtn.title = 'Reduce / Expand note size';
@@ -1999,9 +2005,11 @@ function resetEditorCardPosition() {
   if (activeNoteId) {
     const note = notes.find(n => n.id === activeNoteId);
     if (note) {
+      note.pinned = false;
       delete note.customPosition;
       delete note.compact;
       persistState();
+      renderNotesGridAndList();
     }
   }
 }
