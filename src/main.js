@@ -291,6 +291,7 @@ function initDomElements() {
     // Dock
     edgeDock: document.getElementById('edgeDock'),
     dockMenuToggle: document.getElementById('dockMenuToggle'),
+    dockTuckBtn: document.getElementById('dockTuckBtn'),
     dockTabsStack: document.getElementById('dockTabsStack'),
     dockQuickAddBtn: document.getElementById('dockQuickAddBtn'),
     dockScrollDownBtn: document.getElementById('dockScrollDownBtn'),
@@ -432,6 +433,20 @@ function setupEventListeners() {
   if (quitBtn) {
     quitBtn.addEventListener('click', () => {
       tauriInvoke('exit_app');
+    });
+  }
+
+  // Arrow Tuck / Collapse Button on Dock
+  if (dom.dockTuckBtn) {
+    dom.dockTuckBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isTucked = document.body.classList.toggle('dock-tucked');
+      if (isTucked) {
+        closeEditor();
+        dom.dockTuckBtn.title = 'Expand tabs from bezel';
+      } else {
+        dom.dockTuckBtn.title = 'Tuck all tabs into bezel';
+      }
     });
   }
 
@@ -1755,6 +1770,8 @@ function openEditor(noteId) {
   if (dom.editorFormattingBar) dom.editorFormattingBar.classList.remove('hidden');
   if (dom.editorKebabMenuBtn) dom.editorKebabMenuBtn.classList.add('active');
   dom.editorBackdrop.classList.remove('hidden');
+  document.body.classList.add('editor-open');
+  document.body.classList.remove('dock-tucked');
   updateEditorChecklistState();
   updateEditorSyntaxHighlight();
   renderDockTabs();
@@ -1803,6 +1820,7 @@ function closeEditor() {
   }
 
   dom.editorBackdrop.classList.add('hidden');
+  document.body.classList.remove('editor-open');
   activeNoteId = null;
   renderDockTabs();
 }

@@ -23,13 +23,18 @@
            1. SCREEN EDGE DOCK (Color Spines Binder Rail)
            ============================================================ -->
       <nav id="edgeDock" class="edge-dock" aria-label="Binders Rail">
-        <!-- Top Dock Toggle Handle: Ghost Icon Button (32px) -->
+        <!-- Top Dock Toggle Handle: Ghost Icon Button (32px) + Arrow Tuck Button -->
         <div class="dock-handle-wrap">
           <button id="dockMenuToggle" class="dock-ghost-btn" title="Toggle Board" aria-label="Toggle Board">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="6" x2="20" y2="6"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+          <button id="dockTuckBtn" class="dock-ghost-btn dock-tuck-btn" title="Tuck all tabs into bezel" aria-label="Tuck tabs">
+            <svg id="dockTuckIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
         </div>

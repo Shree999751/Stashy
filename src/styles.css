@@ -497,14 +497,12 @@ html, body {
               padding 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dock-edge-top-left .color-spine.active,
-.dock-edge-top-left .color-spine[aria-selected="true"],
 .dock-edge-top-left .color-spine:hover,
 .dock-edge-top-left .color-spine:focus-visible,
-.dock-edge-top-right .color-spine.active,
-.dock-edge-top-right .color-spine[aria-selected="true"],
+body.editor-open .dock-edge-top-left .color-spine.active:not(.force-tucked),
 .dock-edge-top-right .color-spine:hover,
-.dock-edge-top-right .color-spine:focus-visible {
+.dock-edge-top-right .color-spine:focus-visible,
+body.editor-open .dock-edge-top-right .color-spine.active:not(.force-tucked) {
   width: auto;
   min-width: 112px;
   max-width: 116px;
@@ -582,14 +580,12 @@ html, body {
               padding 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dock-edge-bottom-left .color-spine.active,
-.dock-edge-bottom-left .color-spine[aria-selected="true"],
 .dock-edge-bottom-left .color-spine:hover,
 .dock-edge-bottom-left .color-spine:focus-visible,
-.dock-edge-bottom-right .color-spine.active,
-.dock-edge-bottom-right .color-spine[aria-selected="true"],
+body.editor-open .dock-edge-bottom-left .color-spine.active:not(.force-tucked),
 .dock-edge-bottom-right .color-spine:hover,
-.dock-edge-bottom-right .color-spine:focus-visible {
+.dock-edge-bottom-right .color-spine:focus-visible,
+body.editor-open .dock-edge-bottom-right .color-spine.active:not(.force-tucked) {
   width: auto;
   min-width: 112px;
   max-width: 116px;
@@ -610,12 +606,13 @@ html, body {
 .dock-handle-wrap {
   display: flex;
   align-items: center;
+  gap: 2px;
   position: relative;
 }
 
 .dock-ghost-btn {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   background: transparent;
   border: none;
@@ -624,7 +621,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0;
 }
 
@@ -636,6 +633,52 @@ html, body {
 .dock-ghost-btn:focus-visible {
   outline: 2px solid #64748b;
   outline-offset: 2px;
+}
+
+.dock-tuck-btn svg {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Arrow tuck orientation per dock position */
+.dock-edge-right-top .dock-tuck-btn svg,
+.dock-edge-right-bottom .dock-tuck-btn svg {
+  transform: rotate(0deg); /* Points right into bezel › */
+}
+
+.dock-edge-left-top .dock-tuck-btn svg,
+.dock-edge-left-bottom .dock-tuck-btn svg {
+  transform: rotate(180deg); /* Points left into bezel ‹ */
+}
+
+.dock-edge-top-left .dock-tuck-btn svg,
+.dock-edge-top-right .dock-tuck-btn svg {
+  transform: rotate(-90deg); /* Points up into bezel */
+}
+
+.dock-edge-bottom-left .dock-tuck-btn svg,
+.dock-edge-bottom-right .dock-tuck-btn svg {
+  transform: rotate(90deg); /* Points down into bezel */
+}
+
+/* When tucked, flip arrow pointing outward to expand */
+body.dock-tucked .dock-edge-right-top .dock-tuck-btn svg,
+body.dock-tucked .dock-edge-right-bottom .dock-tuck-btn svg {
+  transform: rotate(180deg);
+}
+
+body.dock-tucked .dock-edge-left-top .dock-tuck-btn svg,
+body.dock-tucked .dock-edge-left-bottom .dock-tuck-btn svg {
+  transform: rotate(0deg);
+}
+
+body.dock-tucked .dock-edge-top-left .dock-tuck-btn svg,
+body.dock-tucked .dock-edge-top-right .dock-tuck-btn svg {
+  transform: rotate(90deg);
+}
+
+body.dock-tucked .dock-edge-bottom-left .dock-tuck-btn svg,
+body.dock-tucked .dock-edge-bottom-right .dock-tuck-btn svg {
+  transform: rotate(-90deg);
 }
 
 /* Stack of Color Spines Container */
@@ -732,11 +775,11 @@ html, body {
   z-index: 1;
 }
 
-/* Expanded State: Exactly one spine at rest (active), or on :hover or :focus-visible */
-.color-spine.active,
-.color-spine[aria-selected="true"],
+/* At rest without an open editor: ALL tabs automatically close/tuck into 12px edge strips (like the other tabs) */
+/* Expanded state: on :hover, :focus-visible, OR when its note editor is currently open! */
 .color-spine:hover,
-.color-spine:focus-visible {
+.color-spine:focus-visible,
+body.editor-open .color-spine.active:not(.force-tucked) {
   width: auto;
   min-width: 112px;
   max-width: 116px;
@@ -746,6 +789,14 @@ html, body {
   color: var(--ink);
   box-shadow: inset 3px 0 0 var(--accent);
   z-index: 5;
+}
+
+/* When manually force-tucked via arrow button: keep all tabs closed at 12px even if active */
+body.dock-tucked .color-spine:not(:hover) {
+  width: 12px !important;
+  min-width: 12px !important;
+  max-width: 12px !important;
+  padding: 0 !important;
 }
 
 /* 2px accent focus ring */
