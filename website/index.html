@@ -873,23 +873,35 @@
             <ul class="space-y-2.5 font-body text-xs sm:text-sm text-charcoal mb-6">
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
-                <span>Full screen edge docking &amp; auto-tuck</span>
+                <span>Full screen edge docking &amp; auto-tuck into bezel</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
-                <span>All standard tactile binder presets</span>
+                <span>6 standard tactile binder spines (Ideas, SIH, Work...)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
-                <span>Local Markdown directory sync (<code class="font-mono text-[11px]">~/.stashy</code>)</span>
+                <span>Default local Markdown sync (<code class="font-mono text-[11px] bg-paper-subtle px-1">.stashy\notes</code>)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
-                <span>Patch &amp; security updates forever</span>
+                <span>Desktop note pinning &amp; rail snap-to-edge</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-swiss-red text-base">check</span>
+                <span>Security &amp; bug patch updates forever</span>
               </li>
               <li class="flex items-center gap-2 text-paper-muted">
                 <span class="material-symbols-outlined text-paper-subtle-2 text-base">close</span>
-                <span class="line-through">CLI Terminal Daemon (<code class="font-mono text-[11px]">stashy clip</code>)</span>
+                <span class="line-through">Custom folder &amp; Obsidian vault sync</span>
+              </li>
+              <li class="flex items-center gap-2 text-paper-muted">
+                <span class="material-symbols-outlined text-paper-subtle-2 text-base">close</span>
+                <span class="line-through">CLI terminal daemon (<code class="font-mono text-[11px]">stashy clip</code>)</span>
+              </li>
+              <li class="flex items-center gap-2 text-paper-muted">
+                <span class="material-symbols-outlined text-paper-subtle-2 text-base">close</span>
+                <span class="line-through">Custom HEX color spine palettes</span>
               </li>
             </ul>
           </div>
@@ -909,29 +921,33 @@
               <span class="px-2 py-0.5 bg-swiss-red text-paper-white border border-kraft-border font-mono text-[10px] uppercase font-bold">POWER CRAFT</span>
             </div>
             <div class="mb-4">
-              <span class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-canary-yellow" id="proPriceValue">$3.70</span>
+              <span class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-canary-yellow" id="proPriceValue">$4.28</span>
               <span class="font-mono text-xs text-[#a3a3a3] ml-2 uppercase">/ ONE-TIME FEE</span>
             </div>
             <ul class="space-y-2.5 font-body text-xs sm:text-sm text-paper-white mb-6">
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
-                <span><strong>Everything in Free</strong>, plus:</span>
+                <span><strong>Everything in Free Community</strong>, plus:</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
-                <span>Unlimited custom HEX color binders</span>
+                <span><strong>Custom Folder Sync:</strong> Point to any Obsidian vault or Git repo</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
-                <span>CLI Terminal integration (<code class="font-mono text-[11px] text-canary-yellow">stashy clip</code>)</span>
+                <span><strong>CLI Integration:</strong> Pipe stdout to screen edge (<code class="font-mono text-[11px] text-canary-yellow">stashy clip</code>)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
-                <span>Multi-folder &amp; Git repository vault sync</span>
+                <span><strong>Custom Themes:</strong> Unlimited HEX color spines &amp; labels</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
-                <span>Global OS chords &amp; early Rust release channels</span>
+                <span><strong>Offline Lifetime Key:</strong> Signed cryptographic key, zero DRM</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
+                <span><strong>Priority Channel:</strong> Early access to new Rust builds forever</span>
               </li>
             </ul>
           </div>
@@ -1140,7 +1156,7 @@
         <span class="block font-mono text-[10px] text-paper-muted">Includes free updates &amp; CLI crate</span>
       </div>
       <div class="text-right">
-        <span class="font-headline font-bold text-2xl text-swiss-red" data-currency-pro>$14.99</span>
+        <span class="font-headline font-bold text-2xl text-swiss-red" data-currency-pro>$4.28</span>
         <span class="block font-mono text-[10px] text-paper-muted">ONE-TIME</span>
       </div>
     </div>
@@ -1182,7 +1198,7 @@
     <!-- Modal Actions -->
     <div class="flex items-center gap-3">
       <button type="button" class="flex-1 py-3 bg-charcoal text-paper-white border-2 border-kraft-border font-label text-xs uppercase tracking-wider font-bold hover:bg-canary-yellow hover:text-charcoal transition-all shadow-brutal-sm cursor-pointer" onclick="processPayment()">
-        Proceed to Gateway (<span data-currency-pro>$14.99</span>)
+        Proceed to Gateway (<span data-currency-pro>$4.28</span>)
       </button>
       <button type="button" class="py-3 px-4 bg-paper-subtle text-charcoal border-2 border-kraft-border font-label text-xs uppercase font-bold hover:bg-paper-white transition-all cursor-pointer" onclick="closeGatewayModal()">
         Cancel
@@ -1753,14 +1769,14 @@
       inrBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold bg-charcoal text-paper-white tracking-wider transition-colors cursor-pointer";
       usdBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold text-paper-muted hover:text-charcoal tracking-wider transition-colors cursor-pointer";
       if (freePriceText) freePriceText.innerText = "₹0";
-      priceText.innerText = "₹1,279";
-      modalPrices.forEach(el => el.innerText = "₹1,279");
+      priceText.innerText = "₹400";
+      modalPrices.forEach(el => el.innerText = "₹400");
     } else {
       usdBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold bg-charcoal text-paper-white tracking-wider transition-colors cursor-pointer";
       inrBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold text-paper-muted hover:text-charcoal tracking-wider transition-colors cursor-pointer";
       if (freePriceText) freePriceText.innerText = "$0";
-      priceText.innerText = "$14.99";
-      modalPrices.forEach(el => el.innerText = "$14.99");
+      priceText.innerText = "$4.28";
+      modalPrices.forEach(el => el.innerText = "$4.28");
     }
   }
 
@@ -1803,9 +1819,9 @@
     const selectedGateway = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'stripe';
     closeGatewayModal();
     if (selectedGateway === 'stripe') {
-      showToast(`Redirecting to Stripe Checkout for ${email}...`);
+      showToast(`Redirecting to Stripe Checkout ($4.28) for ${email}...`);
     } else if (selectedGateway === 'upi') {
-      showToast(`Generating UPI instant QR intent for ₹1,279...`);
+      showToast(`Generating UPI instant QR intent for ₹400...`);
     } else {
       showToast(`Order initiated! Delivery to ${email}.`);
     }
