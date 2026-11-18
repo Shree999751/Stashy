@@ -2906,23 +2906,77 @@ html, body {
   caret-color: #0f172a !important;
 }
 
-/* Translucent, Soft Text Selection Across All Notes (Clean & Transparent) */
-::selection,
-.editor-card ::selection,
-.editor-textarea ::selection,
-.editor-rich-content ::selection,
-.editor-task-line ::selection,
-.task-text ::selection,
-.editor-body ::selection {
-  background: rgba(0, 0, 0, 0.12) !important;
+/* Soft, Harmonious Text Selection Across All Notes (Never Harsh OS Blue) */
+*::selection {
+  background: rgba(0, 0, 0, 0.15) !important;
   color: inherit !important;
 }
 
-.editor-card.card-dark ::selection,
-.card-dark .editor-textarea ::selection,
-.card-dark .editor-rich-content ::selection,
-.card-dark .task-text ::selection {
-  background: rgba(255, 255, 255, 0.22) !important;
+[contenteditable]::selection,
+[contenteditable] *::selection,
+.editor-textarea::selection,
+.editor-textarea *::selection,
+#editorContentInput::selection,
+#editorContentInput *::selection,
+.editor-card::selection,
+.editor-card *::selection,
+.editor-task-line::selection,
+.editor-task-line *::selection,
+.task-text::selection,
+.editor-body::selection,
+.editor-body *::selection {
+  background: rgba(0, 0, 0, 0.14) !important;
+  color: inherit !important;
+}
+
+/* Palette-Harmonious Selection Tints matching each Binder Note Color */
+.card-red::selection,
+.card-red *::selection,
+.card-red [contenteditable]::selection,
+.card-red [contenteditable] *::selection {
+  background: rgba(159, 18, 57, 0.20) !important;
+  color: inherit !important;
+}
+
+.card-yellow::selection,
+.card-yellow *::selection,
+.card-yellow [contenteditable]::selection,
+.card-yellow [contenteditable] *::selection {
+  background: rgba(133, 77, 14, 0.20) !important;
+  color: inherit !important;
+}
+
+.card-purple::selection,
+.card-purple *::selection,
+.card-purple [contenteditable]::selection,
+.card-purple [contenteditable] *::selection {
+  background: rgba(88, 28, 135, 0.20) !important;
+  color: inherit !important;
+}
+
+.card-blue::selection,
+.card-blue *::selection,
+.card-blue [contenteditable]::selection,
+.card-blue [contenteditable] *::selection {
+  background: rgba(7, 89, 133, 0.20) !important;
+  color: inherit !important;
+}
+
+.card-green::selection,
+.card-green *::selection,
+.card-green [contenteditable]::selection,
+.card-green [contenteditable] *::selection {
+  background: rgba(22, 101, 52, 0.20) !important;
+  color: inherit !important;
+}
+
+.card-dark::selection,
+.card-dark *::selection,
+.card-dark [contenteditable]::selection,
+.card-dark [contenteditable] *::selection,
+.editor-card.card-dark::selection,
+.editor-card.card-dark *::selection {
+  background: rgba(255, 255, 255, 0.25) !important;
   color: #ffffff !important;
 }
 
