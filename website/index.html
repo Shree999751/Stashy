@@ -256,14 +256,14 @@
 
       <!-- Action Row: Ready for Windows 64-bit & 32-bit (Native binaries) -->
       <div class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
-        <a class="w-full sm:w-auto group flex items-center justify-center gap-3 px-6 sm:px-7 py-3 bg-charcoal text-paper-white border-2 border-kraft-border shadow-brutal hover:bg-canary-yellow hover:text-charcoal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-xs active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" onclick="showToast('Downloading Stashy for Windows (64-bit)...')">
+        <a class="w-full sm:w-auto group flex items-center justify-center gap-3 px-6 sm:px-7 py-3 bg-charcoal text-paper-white border-2 border-kraft-border shadow-brutal hover:bg-canary-yellow hover:text-charcoal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-xs active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer" href="downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" onclick="showToast('Downloading Stashy for Windows (64-bit)...')">
           <span class="material-symbols-outlined text-xl group-hover:text-charcoal text-canary-yellow">desktop_windows</span>
           <div class="text-left">
             <span class="block font-label text-xs sm:text-sm uppercase tracking-wider font-bold">Download for Windows</span>
             <span class="block font-mono text-[10px] opacity-80 group-hover:opacity-100 font-medium">Native 64-bit Portable (.zip) • 1.8 MB</span>
           </div>
         </a>
-        <a href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" onclick="showToast('Downloading Windows installer (.exe)...')" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-paper-white border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-label text-xs uppercase tracking-wider font-bold text-charcoal cursor-pointer">
+        <a href="downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" onclick="showToast('Downloading Windows installer (.exe)...')" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-paper-white border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-label text-xs uppercase tracking-wider font-bold text-charcoal cursor-pointer">
           <span class="material-symbols-outlined text-base text-charcoal">install_desktop</span>
           <span>Windows Installer (.exe)</span>
         </a>
@@ -873,18 +873,22 @@
             <ul class="space-y-2.5 font-body text-xs sm:text-sm text-charcoal mb-6">
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
+                <span>Full screen edge docking &amp; auto-tuck</span>
                 <span>Full screen edge docking &amp; auto-tuck into bezel</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
+                <span>All standard tactile binder presets</span>
                 <span>6 standard tactile binder spines (Ideas, SIH, Work...)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
+                <span>Local Markdown directory sync (<code class="font-mono text-[11px]">~/.stashy</code>)</span>
                 <span>Default local Markdown sync (<code class="font-mono text-[11px] bg-paper-subtle px-1">.stashy\notes</code>)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-swiss-red text-base">check</span>
+                <span>Patch &amp; security updates forever</span>
                 <span>Desktop note pinning &amp; rail snap-to-edge</span>
               </li>
               <li class="flex items-center gap-2">
@@ -893,6 +897,7 @@
               </li>
               <li class="flex items-center gap-2 text-paper-muted">
                 <span class="material-symbols-outlined text-paper-subtle-2 text-base">close</span>
+                <span class="line-through">CLI Terminal Daemon (<code class="font-mono text-[11px]">stashy clip</code>)</span>
                 <span class="line-through">Custom folder &amp; Obsidian vault sync</span>
               </li>
               <li class="flex items-center gap-2 text-paper-muted">
@@ -921,28 +926,34 @@
               <span class="px-2 py-0.5 bg-swiss-red text-paper-white border border-kraft-border font-mono text-[10px] uppercase font-bold">POWER CRAFT</span>
             </div>
             <div class="mb-4">
+              <span class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-canary-yellow" id="proPriceValue">$3.70</span>
               <span class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-canary-yellow" id="proPriceValue">$4.28</span>
               <span class="font-mono text-xs text-[#a3a3a3] ml-2 uppercase">/ ONE-TIME FEE</span>
             </div>
             <ul class="space-y-2.5 font-body text-xs sm:text-sm text-paper-white mb-6">
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
+                <span><strong>Everything in Free</strong>, plus:</span>
                 <span><strong>Everything in Free Community</strong>, plus:</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
+                <span>Unlimited custom HEX color binders</span>
                 <span><strong>Custom Folder Sync:</strong> Point to any Obsidian vault or Git repo</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
+                <span>CLI Terminal integration (<code class="font-mono text-[11px] text-canary-yellow">stashy clip</code>)</span>
                 <span><strong>CLI Integration:</strong> Pipe stdout to screen edge (<code class="font-mono text-[11px] text-canary-yellow">stashy clip</code>)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
+                <span>Multi-folder &amp; Git repository vault sync</span>
                 <span><strong>Custom Themes:</strong> Unlimited HEX color spines &amp; labels</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-canary-yellow text-base">check</span>
+                <span>Global OS chords &amp; early Rust release channels</span>
                 <span><strong>Offline Lifetime Key:</strong> Signed cryptographic key, zero DRM</span>
               </li>
               <li class="flex items-center gap-2">
@@ -1035,7 +1046,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
         <!-- 1. Windows 64-bit Primary ZIP -->
         <div class="flex flex-col">
-          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit .zip)...')">
+          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-charcoal text-paper-white font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-swiss-red hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="downloads/stashy-windows-x64.zip" download="stashy-windows-x64.zip" id="downloadWinBtn" onclick="showToast('Downloading Stashy for Windows (64-bit .zip)...')">
             <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
             <span id="winBtnText">Windows (64-Bit .zip)</span>
           </a>
@@ -1046,7 +1057,7 @@
 
         <!-- 2. Windows Setup .exe -->
         <div class="flex flex-col">
-          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" onclick="showToast('Downloading Windows Setup (.exe)...')">
+          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="downloads/stashy-windows-x64-setup.exe" download="stashy-windows-x64-setup.exe" id="downloadWinExeBtn" onclick="showToast('Downloading Windows Setup (.exe)...')">
             <span class="material-symbols-outlined text-[16px]">install_desktop</span>
             <span>Windows Setup (.exe)</span>
           </a>
@@ -1057,7 +1068,7 @@
 
         <!-- 3. Windows 32-bit Legacy (x86) -->
         <div class="flex flex-col">
-          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="/downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" onclick="showToast('Downloading Windows 32-bit (x86)...')">
+          <a class="flex items-center justify-center gap-2 px-5 py-2.5 bg-paper-white text-charcoal font-label text-xs uppercase font-bold tracking-wider border-2 border-kraft-border shadow-brutal-sm hover:bg-canary-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" href="downloads/stashy-windows-x64.zip" download="stashy-windows-x86.zip" id="downloadWin32Btn" onclick="showToast('Downloading Windows 32-bit (x86)...')">
             <span class="material-symbols-outlined text-[16px]">memory</span>
             <span>Windows 32-Bit (x86)</span>
           </a>
@@ -1156,6 +1167,7 @@
         <span class="block font-mono text-[10px] text-paper-muted">Includes free updates &amp; CLI crate</span>
       </div>
       <div class="text-right">
+        <span class="font-headline font-bold text-2xl text-swiss-red" data-currency-pro>$14.99</span>
         <span class="font-headline font-bold text-2xl text-swiss-red" data-currency-pro>$4.28</span>
         <span class="block font-mono text-[10px] text-paper-muted">ONE-TIME</span>
       </div>
@@ -1198,6 +1210,7 @@
     <!-- Modal Actions -->
     <div class="flex items-center gap-3">
       <button type="button" class="flex-1 py-3 bg-charcoal text-paper-white border-2 border-kraft-border font-label text-xs uppercase tracking-wider font-bold hover:bg-canary-yellow hover:text-charcoal transition-all shadow-brutal-sm cursor-pointer" onclick="processPayment()">
+        Proceed to Gateway (<span data-currency-pro>$14.99</span>)
         Proceed to Gateway (<span data-currency-pro>$4.28</span>)
       </button>
       <button type="button" class="py-3 px-4 bg-paper-subtle text-charcoal border-2 border-kraft-border font-label text-xs uppercase font-bold hover:bg-paper-white transition-all cursor-pointer" onclick="closeGatewayModal()">
@@ -1769,12 +1782,16 @@
       inrBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold bg-charcoal text-paper-white tracking-wider transition-colors cursor-pointer";
       usdBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold text-paper-muted hover:text-charcoal tracking-wider transition-colors cursor-pointer";
       if (freePriceText) freePriceText.innerText = "₹0";
+      priceText.innerText = "₹1,279";
+      modalPrices.forEach(el => el.innerText = "₹1,279");
       priceText.innerText = "₹400";
       modalPrices.forEach(el => el.innerText = "₹400");
     } else {
       usdBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold bg-charcoal text-paper-white tracking-wider transition-colors cursor-pointer";
       inrBtn.className = "px-4 py-1.5 font-label text-xs uppercase font-bold text-paper-muted hover:text-charcoal tracking-wider transition-colors cursor-pointer";
       if (freePriceText) freePriceText.innerText = "$0";
+      priceText.innerText = "$14.99";
+      modalPrices.forEach(el => el.innerText = "$14.99");
       priceText.innerText = "$4.28";
       modalPrices.forEach(el => el.innerText = "$4.28");
     }
@@ -1819,8 +1836,10 @@
     const selectedGateway = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'stripe';
     closeGatewayModal();
     if (selectedGateway === 'stripe') {
+      showToast(`Redirecting to Stripe Checkout for ${email}...`);
       showToast(`Redirecting to Stripe Checkout ($4.28) for ${email}...`);
     } else if (selectedGateway === 'upi') {
+      showToast(`Generating UPI instant QR intent for ₹1,279...`);
       showToast(`Generating UPI instant QR intent for ₹400...`);
     } else {
       showToast(`Order initiated! Delivery to ${email}.`);
