@@ -178,4 +178,18 @@ test.describe('app', { tags: ['app'] }, () => {
 
     await expect(browser.locator('#upgradeModalBackdrop')).toBeHidden();
   });
+
+  test('drags dock grip handle to reposition dock to left edge', async ({ browser }) => {
+    const grip = browser.locator('#dockTuckBtn');
+    await grip.waitFor();
+
+    const box = await grip.boundingBox();
+    if (!box) throw new Error('Missing dock grip bounding box');
+    await browser.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await browser.mouse.down();
+    await browser.mouse.move(24, 120, { steps: 8 });
+    await browser.mouse.up();
+
+    await expect(browser.locator('body')).toHaveAttribute('class', /dock-edge-left-top/);
+  });
 });

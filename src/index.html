@@ -32,9 +32,14 @@
               <line x1="4" y1="18" x2="20" y2="18"></line>
             </svg>
           </button>
-          <button id="dockTuckBtn" class="dock-ghost-btn dock-tuck-btn" title="Tuck all tabs into bezel" aria-label="Tuck tabs">
-            <svg id="dockTuckIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
+          <button id="dockTuckBtn" class="dock-ghost-btn dock-tuck-btn" title="Drag to move dock • Click to tuck tabs" aria-label="Drag dock or tuck tabs">
+            <svg id="dockTuckIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="9" cy="6" r="1.7"></circle>
+              <circle cx="15" cy="6" r="1.7"></circle>
+              <circle cx="9" cy="12" r="1.7"></circle>
+              <circle cx="15" cy="12" r="1.7"></circle>
+              <circle cx="9" cy="18" r="1.7"></circle>
+              <circle cx="15" cy="18" r="1.7"></circle>
             </svg>
           </button>
         </div>

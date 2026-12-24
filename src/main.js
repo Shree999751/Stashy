@@ -436,17 +436,82 @@ function setupEventListeners() {
     });
   }
 
-  // Arrow Tuck / Collapse Button on Dock
+  // Drag Grip Handle: Hold & Drag to reposition dock to any edge; Click to tuck/expand
   if (dom.dockTuckBtn) {
-    dom.dockTuckBtn.addEventListener('click', (e) => {
+    const getNearestDockPos = (x, y) => {
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      const dists = [
+        ['left', x / w],
+        ['right', (w - x) / w],
+        ['top', y / h],
+        ['bottom', (h - y) / h],
+      ].sort((a, b) => a[1] - b[1]);
+      const edge = dists[0][0];
+      if (edge === 'left' || edge === 'right') return `${edge}-${y < h / 2 ? 'top' : 'bottom'}`;
+      return `${edge}-${x < w / 2 ? 'left' : 'right'}`;
+    };
+
+    const positionDropPreview = (el, pos) => {
+      const styles = {
+        'right-top':    { top: '16px', right: '4px', bottom: 'auto', left: 'auto', width: '48px', height: '220px' },
+        'right-bottom': { bottom: '16px', right: '4px', top: 'auto', left: 'auto', width: '48px', height: '220px' },
+        'left-top':     { top: '16px', left: '4px', bottom: 'auto', right: 'auto', width: '48px', height: '220px' },
+        'left-bottom':  { bottom: '16px', left: '4px', top: 'auto', right: 'auto', width: '48px', height: '220px' },
+        'top-left':     { top: '4px', left: '16px', bottom: 'auto', right: 'auto', width: '260px', height: '42px' },
+        'top-right':    { top: '4px', right: '16px', bottom: 'auto', left: 'auto', width: '260px', height: '42px' },
+        'bottom-left':  { bottom: '4px', left: '16px', top: 'auto', right: 'auto', width: '260px', height: '42px' },
+        'bottom-right': { bottom: '4px', right: '16px', top: 'auto', left: 'auto', width: '260px', height: '42px' },
+      };
+      Object.assign(el.style, styles[pos] || styles['right-top']);
+    };
+
+    dom.dockTuckBtn.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
       e.stopPropagation();
-      const isTucked = document.body.classList.toggle('dock-tucked');
-      if (isTucked) {
-        closeEditor();
-        dom.dockTuckBtn.title = 'Expand tabs from bezel';
-      } else {
-        dom.dockTuckBtn.title = 'Tuck all tabs into bezel';
-      }
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      let dragged = false;
+      let targetPos = settings.dock_position || 'right-top';
+      let preview = null;
+
+      const onMove = (ev) => {
+        if (!dragged && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 6) {
+          dragged = true;
+          preview = document.createElement('div');
+          preview.className = 'dock-drop-preview';
+          document.body.appendChild(preview);
+        }
+        if (dragged && preview) {
+          targetPos = getNearestDockPos(ev.clientX, ev.clientY);
+          positionDropPreview(preview, targetPos);
+        }
+      };
+
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (preview) preview.remove();
+
+        if (dragged) {
+          document.body.classList.remove('dock-tucked');
+          applyDockPosition(targetPos);
+          showToast(`Dock moved to ${targetPos}`);
+        } else {
+          const isTucked = document.body.classList.toggle('dock-tucked');
+          if (isTucked) {
+            closeEditor();
+            dom.dockTuckBtn.title = 'Expand tabs from bezel';
+          } else {
+            dom.dockTuckBtn.title = 'Drag to move dock • Click to tuck tabs';
+          }
+        }
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
     });
   }
 

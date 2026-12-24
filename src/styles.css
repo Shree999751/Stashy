@@ -635,50 +635,23 @@ body.editor-open .dock-edge-bottom-right .color-spine.active:not(.force-tucked) 
   outline-offset: 2px;
 }
 
-.dock-tuck-btn svg {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.dock-tuck-btn {
+  cursor: grab;
+  touch-action: none;
 }
 
-/* Arrow tuck orientation per dock position */
-.dock-edge-right-top .dock-tuck-btn svg,
-.dock-edge-right-bottom .dock-tuck-btn svg {
-  transform: rotate(0deg); /* Points right into bezel › */
+.dock-tuck-btn:active {
+  cursor: grabbing;
 }
 
-.dock-edge-left-top .dock-tuck-btn svg,
-.dock-edge-left-bottom .dock-tuck-btn svg {
-  transform: rotate(180deg); /* Points left into bezel ‹ */
-}
-
-.dock-edge-top-left .dock-tuck-btn svg,
-.dock-edge-top-right .dock-tuck-btn svg {
-  transform: rotate(-90deg); /* Points up into bezel */
-}
-
-.dock-edge-bottom-left .dock-tuck-btn svg,
-.dock-edge-bottom-right .dock-tuck-btn svg {
-  transform: rotate(90deg); /* Points down into bezel */
-}
-
-/* When tucked, flip arrow pointing outward to expand */
-body.dock-tucked .dock-edge-right-top .dock-tuck-btn svg,
-body.dock-tucked .dock-edge-right-bottom .dock-tuck-btn svg {
-  transform: rotate(180deg);
-}
-
-body.dock-tucked .dock-edge-left-top .dock-tuck-btn svg,
-body.dock-tucked .dock-edge-left-bottom .dock-tuck-btn svg {
-  transform: rotate(0deg);
-}
-
-body.dock-tucked .dock-edge-top-left .dock-tuck-btn svg,
-body.dock-tucked .dock-edge-top-right .dock-tuck-btn svg {
-  transform: rotate(90deg);
-}
-
-body.dock-tucked .dock-edge-bottom-left .dock-tuck-btn svg,
-body.dock-tucked .dock-edge-bottom-right .dock-tuck-btn svg {
-  transform: rotate(-90deg);
+.dock-drop-preview {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  border: 2px dashed #2563eb;
+  background: rgba(37, 99, 235, 0.14);
+  border-radius: 10px;
+  transition: all 0.12s ease;
 }
 
 /* Stack of Color Spines Container */
