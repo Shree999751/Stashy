@@ -26,6 +26,19 @@
 
 ---
 
+## Screenshots
+
+### Website
+![Stashy Website](docs/screenshots/website.png)
+
+### Desktop App — Edge Dock & Note Editor
+![Stashy Edge Dock](docs/screenshots/app-dock.png)
+
+### Desktop App — All Notes Board
+![Stashy Board](docs/screenshots/app-board.png)
+
+---
+
 ## Features
 
 - **Screen-Edge Docking & Auto-Tuck**
