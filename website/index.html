@@ -1094,10 +1094,6 @@
         </div>
       </div>
       <div class="flex items-center gap-3 flex-wrap">
-        <a href="https://github.com/Shree999751/Stashy" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs font-mono text-xs flex items-center gap-1.5 hover:bg-paper-subtle transition-colors">
-          <span class="material-symbols-outlined text-sm text-swiss-red">star</span>
-          <span class="font-bold" id="githubStarsCounter">Star on GitHub</span>
-        </a>
         <div class="px-2.5 py-1 bg-paper-white border-2 border-kraft-border shadow-brutal-xs font-mono text-xs flex items-center gap-1.5">
           <span class="w-2 h-2 bg-mint-tab border border-kraft-border"></span>
           <span>Passing: v0.1.0-release</span>
@@ -1926,16 +1922,6 @@
           if (labelEl) labelEl.innerText = 'release';
           tryFetchRepo(index + 1);
         });
-
-      fetch(`https://api.github.com/repos/${repo}`)
-        .then(res => res.json())
-        .then(repoData => {
-          if (repoData && typeof repoData.stargazers_count === 'number') {
-            const starsEl = document.getElementById('githubStarsCounter');
-            if (starsEl) starsEl.innerText = `${repoData.stargazers_count.toLocaleString()} GitHub Stars`;
-          }
-        })
-        .catch(() => {});
     }
 
     tryFetchRepo(0);
