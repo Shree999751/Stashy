@@ -624,6 +624,7 @@ function setupEventListeners() {
   dom.swatches.forEach(swatch => {
     swatch.addEventListener('click', () => {
       const color = swatch.getAttribute('data-color');
+      if (color === 'dark' && !requirePro('Dark CLI Theme')) return;
       setNoteColor(color);
     });
   });
@@ -700,6 +701,9 @@ function setupEventListeners() {
       if (!activeNoteId) return;
       const note = notes.find(n => n.id === activeNoteId);
       if (note) {
+        if (!note.pinned && notes.filter(n => n.pinned && !n.inTrash).length >= 1 && !requirePro('Multi-Note Pinning')) {
+          return;
+        }
         note.pinned = !note.pinned;
         dom.editorPinBtn.style.opacity = note.pinned ? '1' : '0.5';
         if (!note.pinned) {
@@ -827,6 +831,40 @@ function setupEventListeners() {
 
   // Dynamic moving & resizing of note card
   setupEditorDragAndResize();
+
+  // Custom Binder Labels (Pro-gated)
+  const labelMap = [
+    [dom.labelInputYellow, 'yellow'],
+    [dom.labelInputGreen, 'green'],
+    [dom.labelInputPurple, 'purple'],
+    [dom.labelInputBlue, 'blue'],
+    [dom.labelInputRed, 'red'],
+    [dom.labelInputDark, 'dark'],
+  ];
+  labelMap.forEach(([inputEl, key]) => {
+    if (!inputEl) return;
+    inputEl.addEventListener('click', () => {
+      if (settings.plan !== 'pro') requirePro('Custom Binder Labels');
+    });
+    inputEl.addEventListener('input', () => {
+      if (settings.plan !== 'pro') return;
+      settings.labels[key] = inputEl.value.trim() || key.toUpperCase();
+      persistState();
+      updateLabelsDisplay();
+    });
+  });
+
+  // Custom Sync Folder (Pro-gated)
+  const syncBtn = document.getElementById('chooseSyncFolderBtn');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', async () => {
+      if (!requirePro('Custom Folder Sync')) return;
+      const chosen = await tauriInvoke('choose_sync_folder');
+      const pathEl = document.getElementById('syncFolderPath');
+      if (chosen && pathEl) pathEl.textContent = chosen;
+      showToast('Custom sync folder active.');
+    });
+  }
 }
 
 // --------------------------------------------------------------------------
@@ -882,6 +920,13 @@ function closeUpgradeModal() {
 }
 
 let appCurrency = 'USD';
+
+function requirePro(featureName) {
+  if (settings.plan === 'pro') return true;
+  showToast(`🔒 ${featureName} requires Stashy Pro ($4 / ₹400).`);
+  openUpgradeModal();
+  return false;
+}
 
 function setAppCurrency(currency) {
   appCurrency = currency === 'INR' ? 'INR' : 'USD';
@@ -1039,6 +1084,16 @@ function updatePlanUI() {
   if (dom.licenseKeyInput) {
     dom.licenseKeyInput.value = settings.licenseKey || (isPro ? 'STASHY-PRO-LIFETIME-UNLOCKED' : '');
   }
+  [
+    dom.labelInputYellow,
+    dom.labelInputGreen,
+    dom.labelInputPurple,
+    dom.labelInputBlue,
+    dom.labelInputRed,
+    dom.labelInputDark,
+  ].forEach((el) => {
+    if (el) el.readOnly = !isPro;
+  });
 }
 
 function showToast(message, type = 'success') {

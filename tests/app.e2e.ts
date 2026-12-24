@@ -117,4 +117,65 @@ test.describe('app', { tags: ['app'] }, () => {
 
     await expect(browser.locator('#sidebarUpgradeBtn')).toHaveAttribute('class', /is-pro-active/);
   });
+
+  test('gates Dark CLI Theme for Free users and prompts Upgrade Modal', async ({ browser }) => {
+    await browser.locator('#dockQuickAddBtn').click();
+    const darkSwatch = browser.locator('.swatch-circle[data-color="dark"]');
+    await darkSwatch.waitFor();
+
+    await darkSwatch.click();
+
+    await expect(browser.locator('#upgradeModalBackdrop')).toBeVisible();
+    await expect(browser.locator('#editorCard')).not.toHaveAttribute('class', /card-dark/);
+  });
+
+  test('activates Pro via license key and unlocks Dark CLI Theme', async ({ browser }) => {
+    await browser.locator('#dockMenuToggle').click();
+    await browser.locator('#sidebarUpgradeBtn').click();
+    await browser.locator('#modalToggleLicenseBtn').click();
+    await browser.locator('#modalLicenseKeyInput').fill('STASHY-PRO-LIFETIME-UNLOCKED');
+    await browser.locator('#modalActivateKeyBtn').click();
+    await browser.locator('#upgradeModalBackdrop').waitFor({ state: 'hidden' });
+
+    await browser.locator('#dockQuickAddBtn').click();
+    await browser.locator('.swatch-circle[data-color="dark"]').click();
+
+    await expect(browser.locator('#editorCard')).toHaveAttribute('class', /card-dark/);
+  });
+
+  test('unlocks Custom Binder Labels for paid Pro user and persists across reload', async ({ app, browser }) => {
+    await browser.locator('#dockMenuToggle').click();
+    await browser.locator('#sidebarUpgradeBtn').click();
+    await browser.locator('#modalUpgradeToProBtn').click();
+    await browser.locator('#upgradeModalBackdrop').waitFor({ state: 'hidden' });
+
+    await browser.locator('#sidebarSettingsBtn').click();
+    await browser.locator('.settings-tab-btn[data-tab="labels"]').click();
+    const yellowInput = browser.locator('#labelInputYellow');
+    await yellowInput.waitFor();
+    await yellowInput.fill('SPRINT');
+    await app.open('/');
+    await browser.locator('#dockMenuToggle').click();
+
+    await expect(browser.locator('#sidebarBindersList')).toContainText('SPRINT');
+  });
+
+  test('gates Custom Sync Folder on Free plan and unlocks after Pro upgrade', async ({ browser }) => {
+    await browser.locator('#dockMenuToggle').click();
+    await browser.locator('#sidebarSettingsBtn').click();
+    await browser.locator('.settings-tab-btn[data-tab="sync"]').click();
+    const syncBtn = browser.locator('#chooseSyncFolderBtn');
+    await syncBtn.waitFor();
+
+    // Free user gets upgrade prompt
+    await syncBtn.click();
+    await expect(browser.locator('#upgradeModalBackdrop')).toBeVisible();
+
+    // Upgrade to Pro and retry sync button -> modal stays closed
+    await browser.locator('#modalUpgradeToProBtn').click();
+    await browser.locator('#upgradeModalBackdrop').waitFor({ state: 'hidden' });
+    await syncBtn.click();
+
+    await expect(browser.locator('#upgradeModalBackdrop')).toBeHidden();
+  });
 });
