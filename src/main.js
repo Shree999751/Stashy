@@ -482,6 +482,14 @@ function setupEventListeners() {
   if (dom.settingsUpgradeToProBtn) {
     dom.settingsUpgradeToProBtn.addEventListener('click', () => upgradeToPro('settings'));
   }
+  document.querySelectorAll('[data-currency-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => setAppCurrency(btn.dataset.currencyBtn));
+  });
+  document.querySelectorAll('input[name="appPaymentGateway"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      setAppCurrency(e.target.value === 'razorpay' ? 'INR' : 'USD');
+    });
+  });
   if (dom.modalUpgradeTeamBtn) {
     dom.modalUpgradeTeamBtn.addEventListener('click', () => {
       showToast('Contacting team sales: sales@stashy.app');
@@ -873,14 +881,38 @@ function closeUpgradeModal() {
   }
 }
 
+let appCurrency = 'USD';
+
+function setAppCurrency(currency) {
+  appCurrency = currency === 'INR' ? 'INR' : 'USD';
+  const proPrice = appCurrency === 'INR' ? '₹400' : '$4';
+  const gateway = appCurrency === 'INR' ? 'razorpay' : 'dodo';
+
+  document.querySelectorAll('.pro-price-value').forEach((el) => {
+    el.textContent = proPrice;
+  });
+  document.querySelectorAll('[data-currency-btn]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.currencyBtn === appCurrency);
+  });
+  document.querySelectorAll('[data-gateway-card]').forEach((card) => {
+    card.classList.toggle('active', card.dataset.gatewayCard === gateway);
+  });
+  const radio = document.querySelector(`input[name="appPaymentGateway"][value="${gateway}"]`);
+  if (radio) radio.checked = true;
+}
+
 function upgradeToPro(source = 'modal') {
+  const gateway = document.querySelector('input[name="appPaymentGateway"]:checked')?.value
+    || (appCurrency === 'INR' ? 'razorpay' : 'dodo');
+  const gatewayLabel = gateway === 'razorpay' ? 'Razorpay (₹400)' : 'Dodo Payments ($4)';
+
   settings.plan = 'pro';
   if (!settings.licenseKey) {
     settings.licenseKey = 'STASHY-PRO-LIFETIME-UNLOCKED';
   }
   persistState();
   updatePlanUI();
-  showToast('🎉 Upgraded to Stashy Pro! Lifetime features unlocked.');
+  showToast(`🎉 Upgraded via ${gatewayLabel}! Lifetime features unlocked.`);
 
   if (dom.modalLicenseMessage) {
     dom.modalLicenseMessage.className = 'modal-license-msg success';

@@ -429,12 +429,18 @@
 
               <!-- Subpanel: Upgrade Plan -->
               <div id="settingsTabUpgrade" class="settings-subpanel hidden">
-                <div class="settings-subpanel-intro" style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="settings-subpanel-intro" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                   <div>
                     <h3>Plans &amp; Upgrades</h3>
                     <p>Upgrade to Stashy Pro for lifetime cloud sync, custom labels, and CLI terminal mode.</p>
                   </div>
-                  <span class="pro-badge" id="settingsPlanPill">FREE STARTER</span>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="currency-slider-pill" role="group" aria-label="Currency selector">
+                      <button type="button" class="currency-slider-btn active" data-currency-btn="USD">USD ($)</button>
+                      <button type="button" class="currency-slider-btn" data-currency-btn="INR">INR (₹)</button>
+                    </div>
+                    <span class="pro-badge" id="settingsPlanPill">FREE STARTER</span>
+                  </div>
                 </div>
 
                 <div class="upgrade-plans-grid in-settings">
@@ -468,7 +474,7 @@
                       <div class="upgrade-plan-name">Pro</div>
                       <div class="upgrade-plan-desc">For power users who want everything unlocked permanently.</div>
                       <div class="upgrade-plan-price-wrap">
-                        <span class="upgrade-plan-price">$5.49</span>
+                        <span class="upgrade-plan-price pro-price-value">$4</span>
                         <span class="upgrade-plan-cadence">/ one-time</span>
                       </div>
                     </div>
@@ -717,6 +723,10 @@
             <div class="upgrade-modal-pill">STASHY PRO</div>
             <h2 id="upgradeModalTitle" class="upgrade-modal-title">Upgrade your plan</h2>
             <p class="upgrade-modal-subtitle">Pick the plan that fits how you work. Pay once, own it forever — no subscriptions.</p>
+            <div class="currency-slider-pill" style="margin: 12px auto 0;" role="group" aria-label="Currency selector">
+              <button type="button" class="currency-slider-btn active" data-currency-btn="USD">USD ($4)</button>
+              <button type="button" class="currency-slider-btn" data-currency-btn="INR">INR (₹400)</button>
+            </div>
           </div>
 
           <!-- Pricing Plans Comparison Grid -->
@@ -751,7 +761,7 @@
                 <div class="upgrade-plan-name">Pro</div>
                 <div class="upgrade-plan-desc">For one person who wants everything unlocked forever.</div>
                 <div class="upgrade-plan-price-wrap">
-                  <span class="upgrade-plan-price">$5.49</span>
+                  <span class="upgrade-plan-price pro-price-value">$4</span>
                   <span class="upgrade-plan-cadence">/ one-time</span>
                 </div>
               </div>
@@ -792,6 +802,26 @@
               </ul>
               <button class="upgrade-plan-btn btn-plan-team" id="modalUpgradeTeamBtn">Contact Team</button>
             </div>
+          </div>
+
+          <!-- Payment Gateway Selector (Global: Dodo | India: Razorpay) -->
+          <div class="gateway-picker-row" role="radiogroup" aria-label="Payment Gateway">
+            <label class="gateway-option active" data-gateway-card="dodo">
+              <input type="radio" name="appPaymentGateway" value="dodo" checked />
+              <img src="/dodo-logo.webp" alt="Dodo Payments" class="gateway-logo-img" />
+              <div class="gateway-option-info">
+                <span class="gateway-option-name">Dodo Payments</span>
+                <span class="gateway-option-sub">Global • Cards / Apple Pay ($4)</span>
+              </div>
+            </label>
+            <label class="gateway-option" data-gateway-card="razorpay">
+              <input type="radio" name="appPaymentGateway" value="razorpay" />
+              <img src="/razorpay-logo.jpg" alt="Razorpay" class="gateway-logo-img" />
+              <div class="gateway-option-info">
+                <span class="gateway-option-name">Razorpay</span>
+                <span class="gateway-option-sub">India • UPI / QR / Cards (₹400)</span>
+              </div>
+            </label>
           </div>
 
           <!-- Modal Footer: License Key Entry Toggle -->
