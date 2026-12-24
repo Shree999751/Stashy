@@ -179,7 +179,7 @@ test.describe('app', { tags: ['app'] }, () => {
     await expect(browser.locator('#upgradeModalBackdrop')).toBeHidden();
   });
 
-  test('drags dock grip handle to reposition dock to left edge', async ({ browser }) => {
+  test('drags dock grip handle to left edge and persists across reload', async ({ app, browser }) => {
     const grip = browser.locator('#dockTuckBtn');
     await grip.waitFor();
 
@@ -189,7 +189,46 @@ test.describe('app', { tags: ['app'] }, () => {
     await browser.mouse.down();
     await browser.mouse.move(24, 120, { steps: 8 });
     await browser.mouse.up();
+    await app.open('/');
 
     await expect(browser.locator('body')).toHaveAttribute('class', /dock-edge-left-top/);
+  });
+
+  test('drags dock grip handle to bottom-right edge', async ({ browser }) => {
+    const grip = browser.locator('#dockTuckBtn');
+    await grip.waitFor();
+
+    const box = await grip.boundingBox();
+    if (!box) throw new Error('Missing dock grip bounding box');
+    await browser.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await browser.mouse.down();
+    await browser.mouse.move(960, 700, { steps: 8 });
+    await browser.mouse.up();
+
+    await expect(browser.locator('body')).toHaveAttribute('class', /dock-edge-bottom-right/);
+  });
+
+  test('drags dock grip handle to top-left edge', async ({ browser }) => {
+    const grip = browser.locator('#dockTuckBtn');
+    await grip.waitFor();
+
+    const box = await grip.boundingBox();
+    if (!box) throw new Error('Missing dock grip bounding box');
+    await browser.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await browser.mouse.down();
+    await browser.mouse.move(200, 16, { steps: 8 });
+    await browser.mouse.up();
+
+    await expect(browser.locator('body')).toHaveAttribute('class', /dock-edge-top-left/);
+  });
+
+  test('keeps top-right window controls area unobstructed when docked at right-top', async ({ browser }) => {
+    const dock = browser.locator('#edgeDock');
+    await dock.waitFor();
+
+    const box = await dock.boundingBox();
+    if (!box) throw new Error('Missing dock bounding box');
+    // Dock starts below Chrome/Windows 40px titlebar close button
+    expect(box.y).toBeGreaterThanOrEqual(40);
   });
 });

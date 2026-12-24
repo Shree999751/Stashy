@@ -266,7 +266,7 @@ html, body {
 
 /* 1. Right Top (Default) — Flush to right edge, opens right-to-left */
 .dock-edge-right-top .edge-dock {
-  top: 32px;
+  top: 44px;
   right: 0;
   left: auto;
   bottom: auto;
@@ -348,7 +348,7 @@ html, body {
 
 /* 3. Left Top — Flush to left edge, opens left-to-right */
 .dock-edge-left-top .edge-dock {
-  top: 32px;
+  top: 44px;
   left: 0;
   right: auto;
   bottom: auto;

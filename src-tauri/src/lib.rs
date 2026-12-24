@@ -60,6 +60,15 @@ impl Default for Settings {
 
 pub struct AppState {
     pub notes_dir: Mutex<PathBuf>,
+    pub hit_rects: Mutex<Vec<[f64; 4]>>,
+    pub full_capture: Mutex<bool>,
+}
+
+fn point_in_rects(lx: f64, ly: f64, rects: &[[f64; 4]]) -> bool {
+    const PAD: f64 = 4.0;
+    rects.iter().any(|r| {
+        lx >= r[0] - PAD && lx <= r[2] + PAD && ly >= r[1] - PAD && ly <= r[3] + PAD
+    })
 }
 
 fn get_default_notes_dir() -> PathBuf {
@@ -526,6 +535,21 @@ fn exit_app(app_handle: tauri::AppHandle) {
 }
 
 #[tauri::command]
+fn set_interactive_rects(
+    rects: Vec<[f64; 4]>,
+    full_capture: bool,
+    state: State<AppState>,
+) -> Result<(), String> {
+    if let Ok(mut guard) = state.hit_rects.lock() {
+        *guard = rects;
+    }
+    if let Ok(mut full) = state.full_capture.lock() {
+        *full = full_capture;
+    }
+    Ok(())
+}
+
+#[tauri::command]
 fn set_dock_mode(
     window: tauri::WebviewWindow,
     mode: String,
@@ -582,6 +606,8 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .manage(AppState {
             notes_dir: Mutex::new(default_dir),
+            hit_rects: Mutex::new(Vec::new()),
+            full_capture: Mutex::new(false),
         })
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {
@@ -613,6 +639,37 @@ pub fn run() {
                     }));
                     let _ = window.set_always_on_top(true);
                 }
+
+                // Pass clicks through transparent areas to windows behind Stashy (e.g. Chrome close button)
+                let win_clone = window.clone();
+                let app_handle = app.handle().clone();
+                std::thread::spawn(move || {
+                    let mut last_ignored: Option<bool> = None;
+                    loop {
+                        std::thread::sleep(std::time::Duration::from_millis(35));
+                        let state = app_handle.state::<AppState>();
+                        let full = state.full_capture.lock().map(|g| *g).unwrap_or(false);
+                        let should_ignore = if full {
+                            false
+                        } else if let (Ok(cursor), Ok(win_pos), Ok(scale)) = (
+                            win_clone.cursor_position(),
+                            win_clone.outer_position(),
+                            win_clone.scale_factor(),
+                        ) {
+                            let lx = (cursor.x - win_pos.x as f64) / scale;
+                            let ly = (cursor.y - win_pos.y as f64) / scale;
+                            let rects = state.hit_rects.lock().map(|g| g.clone()).unwrap_or_default();
+                            !rects.is_empty() && !point_in_rects(lx, ly, &rects)
+                        } else {
+                            false
+                        };
+
+                        if last_ignored != Some(should_ignore) {
+                            let _ = win_clone.set_ignore_cursor_events(should_ignore);
+                            last_ignored = Some(should_ignore);
+                        }
+                    }
+                });
             }
             Ok(())
         })
@@ -638,6 +695,7 @@ pub fn run() {
             choose_sync_folder,
             get_app_version,
             set_dock_mode,
+            set_interactive_rects,
             exit_app
         ])
         .run(tauri::generate_context!())
@@ -688,5 +746,16 @@ mod tests {
         assert_eq!(s.dock_position, "right-top");
         assert_eq!(s.active_workspace, "Default");
         assert_eq!(s.theme, "light");
+    }
+
+    #[test]
+    fn hitbox_allows_click_through_outside_dock() {
+        let rects = vec![[560.0, 60.0, 680.0, 340.0]];
+        // Inside dock
+        assert!(point_in_rects(600.0, 120.0, &rects));
+        // Over Chrome close button at top-right (above dock)
+        assert!(!point_in_rects(660.0, 16.0, &rects));
+        // To the left of dock
+        assert!(!point_in_rects(300.0, 180.0, &rects));
     }
 }

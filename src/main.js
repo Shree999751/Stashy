@@ -211,7 +211,38 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (dom.boardWindow) dom.boardWindow.classList.add('hidden');
   closeEditor();
   tauriInvoke('set_dock_mode', { mode: 'dock', position: settings.dock_position });
+  syncInteractiveRects();
 });
+
+let interactiveSyncTimer = null;
+function syncInteractiveRects(immediate = false) {
+  if (!isTauri) return;
+  const push = () => {
+    const rects = [];
+    const boardOpen = dom.boardWindow && !dom.boardWindow.classList.contains('hidden');
+    const modalOpen = dom.upgradeModalBackdrop && !dom.upgradeModalBackdrop.classList.contains('hidden');
+    const editorOpen = dom.editorBackdrop && !dom.editorBackdrop.classList.contains('hidden');
+    const fullCapture = Boolean(boardOpen || modalOpen);
+
+    if (!fullCapture) {
+      if (dom.edgeDock) {
+        const r = dom.edgeDock.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) rects.push([r.left, r.top, r.right, r.bottom]);
+      }
+      if (editorOpen && dom.editorCard) {
+        const r = dom.editorCard.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) rects.push([r.left, r.top, r.right, r.bottom]);
+      }
+    }
+    tauriInvoke('set_interactive_rects', { rects, fullCapture });
+  };
+
+  push();
+  if (!immediate) {
+    clearTimeout(interactiveSyncTimer);
+    interactiveSyncTimer = setTimeout(push, 260);
+  }
+}
 
 function loadLocalState() {
   try {
@@ -419,7 +450,13 @@ function setupEventListeners() {
     } else {
       tauriInvoke('set_dock_mode', { mode: 'dock', position: settings.dock_position });
     }
+    syncInteractiveRects();
   });
+
+  if (dom.edgeDock) {
+    dom.edgeDock.addEventListener('mouseenter', () => syncInteractiveRects());
+    dom.edgeDock.addEventListener('mouseleave', () => syncInteractiveRects());
+  }
 
   // Right-click on dock toggle handle offers quick option to quit
   dom.dockMenuToggle.addEventListener('contextmenu', (e) => {
@@ -507,6 +544,7 @@ function setupEventListeners() {
           } else {
             dom.dockTuckBtn.title = 'Drag to move dock • Click to tuck tabs';
           }
+          syncInteractiveRects();
         }
       };
 
@@ -1335,6 +1373,7 @@ function applyDockPosition(pos) {
 
   persistState();
   updateSpineScrollIndicator();
+  syncInteractiveRects();
 }
 
 function applyFont(font) {
@@ -1927,6 +1966,7 @@ function openEditor(noteId) {
   updateEditorChecklistState();
   updateEditorSyntaxHighlight();
   renderDockTabs();
+  syncInteractiveRects();
 }
 
 function navigateBinderNote(dir) {
@@ -1975,6 +2015,7 @@ function closeEditor() {
   document.body.classList.remove('editor-open');
   activeNoteId = null;
   renderDockTabs();
+  syncInteractiveRects();
 }
 
 function setupEditorDragAndResize() {
