@@ -63,7 +63,7 @@
 | **Windows Setup** | NSIS Installer (`.exe`) | `1.7 MB` | [`website/downloads/stashy-windows-x64-setup.exe`](website/downloads/stashy-windows-x64-setup.exe) |
 | **Windows Portable** | Portable Binary (`.zip`) | `2.1 MB` | [`website/downloads/stashy-windows-x64.zip`](website/downloads/stashy-windows-x64.zip) |
 
-Website: [`https://shree999751.github.io/Stashy/`](https://shree999751.github.io/Stashy/)
+Website: [`https://stashyy.cv`](https://stashyy.cv)
 
 ---
 
