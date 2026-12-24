@@ -643,3 +643,50 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running Stashy application");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn markdown_note_round_trip() {
+        let note = Note {
+            id: "note-test-1".into(),
+            title: "Rust Backend Test".into(),
+            content: "- [ ] Verify markdown sync\nBody line".into(),
+            color: "purple".into(),
+            pinned: true,
+            created_at: "2026-12-25T00:00:00Z".into(),
+            updated_at: "2026-12-25T00:05:00Z".into(),
+            pin_x: 240.0,
+            pin_y: 120.0,
+            workspace: "Work".into(),
+            font: "Sans".into(),
+            archived: false,
+        };
+
+        let md = serialize_markdown_note(&note);
+        let parsed = parse_markdown_note(&md, "fallback").expect("valid markdown frontmatter");
+
+        assert_eq!(parsed.id, "note-test-1");
+        assert_eq!(parsed.title, "Rust Backend Test");
+        assert_eq!(parsed.content, "- [ ] Verify markdown sync\nBody line");
+        assert_eq!(parsed.color, "purple");
+        assert!(parsed.pinned);
+        assert_eq!(parsed.workspace, "Work");
+        assert!(!parsed.archived);
+    }
+
+    #[test]
+    fn parse_rejects_missing_frontmatter() {
+        assert!(parse_markdown_note("# No Frontmatter\nHello", "id-1").is_none());
+    }
+
+    #[test]
+    fn default_settings_values() {
+        let s = Settings::default();
+        assert_eq!(s.dock_position, "right-top");
+        assert_eq!(s.active_workspace, "Default");
+        assert_eq!(s.theme, "light");
+    }
+}

@@ -8,11 +8,17 @@
     "build": "vite build",
     "preview": "vite preview",
     "website": "vite website --port 3000",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "test:e2e": "e2e run"
   },
   "devDependencies": {
+    "@e2e-dev/core": "^0.26.1",
+    "@e2e-dev/web": "^0.17.2",
     "@tauri-apps/cli": "^2",
-    "vite": "^8.3.4"
+    "ai": "^7.0.0",
+    "e2e": "^0.26.1",
+    "vite": "^8.3.4",
+    "zod": "^4.1.8"
   },
   "dependencies": {
     "@phosphor-icons/web": "^2.1.2",
