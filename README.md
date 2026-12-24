@@ -7,6 +7,9 @@
   </p>
 
   <p>
+    <a href="https://github.com/Shree999751/Stashy/stargazers">
+      <img src="https://img.shields.io/github/stars/Shree999751/Stashy?style=flat-square&label=GitHub%20Stars&color=facc15&labelColor=0f172a" alt="GitHub Stars" />
+    </a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0f172a?style=flat-square" alt="Windows 10/11" />
     <img src="https://img.shields.io/badge/Engine-Tauri%20v2%20%2B%20Rust-ef4444?style=flat-square" alt="Tauri v2 + Rust" />
     <img src="https://img.shields.io/badge/Installer-1.7%20MB-facc15?style=flat-square&labelColor=0f172a" alt="1.7 MB Installer" />
