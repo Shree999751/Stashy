@@ -523,6 +523,7 @@ function setupEventListeners() {
       const onMove = (ev) => {
         if (!dragged && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 6) {
           dragged = true;
+          tauriInvoke('set_interactive_rects', { rects: [], fullCapture: true });
           preview = document.createElement('div');
           preview.className = 'dock-drop-preview';
           document.body.appendChild(preview);

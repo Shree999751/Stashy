@@ -552,46 +552,20 @@ fn set_interactive_rects(
 #[tauri::command]
 fn set_dock_mode(
     window: tauri::WebviewWindow,
-    mode: String,
-    position: Option<String>,
-    state: State<AppState>,
+    _mode: String,
+    _position: Option<String>,
+    _state: State<AppState>,
 ) -> Result<(), String> {
     if let Ok(Some(monitor)) = window.current_monitor() {
         let monitor_size = monitor.size();
         let monitor_pos = monitor.position();
-        let scale = monitor.scale_factor();
-        
-        let pos_str = match position {
-            Some(p) => p,
-            None => get_settings(state).map(|s| s.dock_position).unwrap_or_else(|_| "right-top".into()),
-        };
-        let is_left = pos_str.contains("left");
-        
-        let (target_width, target_height, new_x, new_y) = match mode.as_str() {
-            "board" => {
-                // In board mode: span full monitor width so the 1040px board window is centered with zero clipping
-                (monitor_size.width, monitor_size.height, monitor_pos.x, monitor_pos.y)
-            },
-            _ => {
-                // In dock mode: 680 CSS px hugs the chosen screen edge
-                let w = ((680.0 * scale) as u32).min(monitor_size.width);
-                let h = monitor_size.height;
-                let x = if is_left {
-                    monitor_pos.x
-                } else {
-                    monitor_pos.x + (monitor_size.width as i32) - (w as i32)
-                };
-                (w, h, x, monitor_pos.y)
-            }
-        };
-        
         let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
-            width: target_width,
-            height: target_height,
+            width: monitor_size.width,
+            height: monitor_size.height,
         }));
         let _ = window.set_position(tauri::Position::Physical(tauri::PhysicalPosition {
-            x: new_x,
-            y: new_y,
+            x: monitor_pos.x,
+            y: monitor_pos.y,
         }));
         let _ = window.set_always_on_top(true);
     }
@@ -614,28 +588,14 @@ pub fn run() {
                 if let Ok(Some(monitor)) = window.current_monitor() {
                     let monitor_size = monitor.size();
                     let monitor_pos = monitor.position();
-                    let scale = monitor.scale_factor();
-                    
-                    let state = app.state::<AppState>();
-                    let settings = get_settings(state).unwrap_or_default();
-                    let is_left = settings.dock_position.contains("left");
-                    
-                    let win_width = ((680.0 * scale) as u32).min(monitor_size.width);
-                    let win_height = monitor_size.height;
-                    let new_x = if is_left {
-                        monitor_pos.x
-                    } else {
-                        monitor_pos.x + (monitor_size.width as i32) - (win_width as i32)
-                    };
-                    let new_y = monitor_pos.y;
-                    
+
                     let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
-                        width: win_width,
-                        height: win_height,
+                        width: monitor_size.width,
+                        height: monitor_size.height,
                     }));
                     let _ = window.set_position(tauri::Position::Physical(tauri::PhysicalPosition {
-                        x: new_x,
-                        y: new_y,
+                        x: monitor_pos.x,
+                        y: monitor_pos.y,
                     }));
                     let _ = window.set_always_on_top(true);
                 }

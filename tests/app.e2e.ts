@@ -181,6 +181,34 @@ test.describe('app', { tags: ['app'] }, () => {
     await expect(browser.locator('#upgradeModalBackdrop')).toBeHidden();
   });
 
+  test('drags dock grip handle across all 8 edge positions including back to right-top', async ({ browser }) => {
+    const targets: Array<[number, number, string]> = [
+      [24, 120, 'dock-edge-left-top'],
+      [24, 620, 'dock-edge-left-bottom'],
+      [220, 16, 'dock-edge-top-left'],
+      [980, 16, 'dock-edge-top-right'],
+      [220, 700, 'dock-edge-bottom-left'],
+      [980, 700, 'dock-edge-bottom-right'],
+      [1250, 620, 'dock-edge-right-bottom'],
+      [1250, 120, 'dock-edge-right-top'],
+    ];
+
+    for (const [x, y, expectedClass] of targets) {
+      const grip = browser.locator('#dockTuckBtn');
+      await grip.waitFor();
+      await grip.hover();
+      const box = await grip.boundingBox();
+      if (!box) throw new Error(`Missing dock grip bounding box before moving to ${x},${y}`);
+      await browser.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await browser.mouse.down();
+      await browser.mouse.move(x, y, { steps: 6 });
+      await browser.mouse.up();
+      await browser.locator(`body.${expectedClass}`).waitFor();
+    }
+
+    await expect(browser.locator('body')).toHaveAttribute('class', /dock-edge-right-top/);
+  });
+
   test('drags dock grip handle to left edge and persists across reload', async ({ app, browser }) => {
     const grip = browser.locator('#dockTuckBtn');
     await grip.waitFor();
