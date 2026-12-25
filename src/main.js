@@ -472,6 +472,12 @@ function setupEventListeners() {
       tauriInvoke('exit_app');
     });
   }
+  const sidebarQuitBtn = document.getElementById('sidebarQuitBtn');
+  if (sidebarQuitBtn) {
+    sidebarQuitBtn.addEventListener('click', () => {
+      tauriInvoke('exit_app');
+    });
+  }
 
   // Drag Grip Handle: Hold & Drag to reposition dock to any edge; Click to tuck/expand
   if (dom.dockTuckBtn) {
