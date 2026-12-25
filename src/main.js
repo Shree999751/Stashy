@@ -968,6 +968,27 @@ function setupEventListeners() {
       showToast('Custom sync folder active.');
     });
   }
+
+  // Delete All Notes (moves active notes to Trash so they remain recoverable)
+  const deleteAllBtn = document.getElementById('deleteAllNotesBtn');
+  if (deleteAllBtn) {
+    deleteAllBtn.addEventListener('click', () => {
+      const targets = notes.filter(n => !n.inTrash && !n.archived);
+      if (targets.length === 0) {
+        showToast('No active notes to delete.');
+        return;
+      }
+      targets.forEach(n => {
+        n.inTrash = true;
+        n.archived = false;
+        delete n.pinned;
+      });
+      closeEditor();
+      persistState();
+      renderAllViews();
+      showToast(`Moved ${targets.length} notes to Trash.`);
+    });
+  }
 }
 
 // --------------------------------------------------------------------------

@@ -233,4 +233,15 @@ test.describe('app', { tags: ['app'] }, () => {
     // Dock starts below Chrome/Windows 40px titlebar close button
     expect(box.y).toBeGreaterThanOrEqual(40);
   });
+
+  test('moves all active notes to Trash via Delete all button', async ({ browser }) => {
+    await browser.locator('#dockMenuToggle').click();
+    const deleteAllBtn = browser.locator('#deleteAllNotesBtn');
+    await deleteAllBtn.waitFor();
+
+    await deleteAllBtn.click();
+
+    await expect(browser.locator('#notesGrid .note-card-item')).toHaveCount(0);
+    await expect(browser.locator('#countAllNotes')).toHaveText('0');
+  });
 });

@@ -4330,6 +4330,12 @@ body.plan-pro .swatch-pro-crown {
   display: none !important;
 }
 
+.btn-delete-all:hover {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
 /* Lists */
 .editor-rich-content ul,
 .card-note-body ul {
@@ -4565,4 +4571,10 @@ body.plan-pro .swatch-pro-crown {
 body.plan-pro .pro-crown-badge,
 body.plan-pro .swatch-pro-crown {
   display: none !important;
+}
+
+.btn-delete-all:hover {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
 }
