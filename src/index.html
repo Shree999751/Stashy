@@ -253,8 +253,8 @@
             <div class="settings-subnav">
               <button class="settings-tab-btn active" data-tab="dock">Dock Position</button>
               <button class="settings-tab-btn" data-tab="font">Font</button>
-              <button class="settings-tab-btn" data-tab="labels">Set Labels</button>
-              <button class="settings-tab-btn" data-tab="sync">Sync</button>
+              <button class="settings-tab-btn" data-tab="labels">Set Labels <img src="/pro-crown.png" alt="Pro" class="pro-crown-badge" /></button>
+              <button class="settings-tab-btn" data-tab="sync">Sync <img src="/pro-crown.png" alt="Pro" class="pro-crown-badge" /></button>
               <button class="settings-tab-btn" data-tab="upgrade">Upgrade Plan</button>
               <button class="settings-tab-btn" data-tab="license">License</button>
               <button class="settings-tab-btn" data-tab="contact">Contact</button>
@@ -353,7 +353,7 @@
                     <h3>Set Labels</h3>
                     <p>Name each note color — every note of that color wears this label, GitHub-style.</p>
                   </div>
-                  <span class="pro-badge">PRO</span>
+                  <span class="pro-badge" style="display:inline-flex;align-items:center;gap:4px;"><img src="/pro-crown.png" alt="Pro" class="pro-crown-badge" /> PRO</span>
                 </div>
                 <div class="label-rows-card">
                   <div class="label-color-row">
@@ -404,9 +404,12 @@
 
               <!-- Subpanel 4: Sync -->
               <div id="settingsTabSync" class="settings-subpanel hidden">
-                <div class="settings-subpanel-intro">
-                  <h3>Cloud & Folder Sync</h3>
-                  <p>Your notes as a folder of .md files — point Stashy at a cloud-synced folder and every edit follows you across devices.</p>
+                <div class="settings-subpanel-intro" style="display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <h3>Cloud &amp; Folder Sync</h3>
+                    <p>Your notes as a folder of .md files — point Stashy at a cloud-synced folder and every edit follows you across devices.</p>
+                  </div>
+                  <span class="pro-badge" style="display:inline-flex;align-items:center;gap:4px;"><img src="/pro-crown.png" alt="Pro" class="pro-crown-badge" /> PRO</span>
                 </div>
                 <div class="sync-action-box">
                   <div class="sync-path-info">
@@ -676,7 +679,7 @@
                 <button class="swatch-circle color-purple active" data-color="purple" title="Purple"></button>
                 <button class="swatch-circle color-blue" data-color="blue" title="Blue"></button>
                 <button class="swatch-circle color-red" data-color="red" title="Red / Peach"></button>
-                <button class="swatch-circle color-dark" data-color="dark" title="Dark / CLI Terminal"></button>
+                <button class="swatch-circle color-dark" data-color="dark" title="Dark / CLI Terminal (Pro)"><img src="/pro-crown.png" alt="Pro" class="swatch-pro-crown" /></button>
               </div>
 
               <div class="footer-divider" aria-hidden="true"></div>
