@@ -1111,6 +1111,7 @@ function activateLicense(key, source = 'license') {
 
 function updatePlanUI() {
   const isPro = settings.plan === 'pro';
+  document.body.classList.toggle('plan-pro', isPro);
 
   // 1. Sidebar Upgrade Option Card
   if (dom.sidebarUpgradeBtn) {

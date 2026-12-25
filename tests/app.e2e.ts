@@ -125,6 +125,7 @@ test.describe('app', { tags: ['app'] }, () => {
 
     await darkSwatch.click();
 
+    await expect(browser.locator('.swatch-pro-crown')).toBeVisible();
     await expect(browser.locator('#upgradeModalBackdrop')).toBeVisible();
     await expect(browser.locator('#editorCard')).not.toHaveAttribute('class', /card-dark/);
   });
@@ -141,6 +142,7 @@ test.describe('app', { tags: ['app'] }, () => {
     await browser.locator('.swatch-circle[data-color="dark"]').click();
 
     await expect(browser.locator('#editorCard')).toHaveAttribute('class', /card-dark/);
+    await expect(browser.locator('.swatch-pro-crown')).toBeHidden();
   });
 
   test('unlocks Custom Binder Labels for paid Pro user and persists across reload', async ({ app, browser }) => {

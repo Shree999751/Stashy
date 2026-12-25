@@ -4320,6 +4320,11 @@ body.dock-tucked .color-spine:not(:hover) {
   pointer-events: none;
 }
 
+body.plan-pro .pro-crown-badge,
+body.plan-pro .swatch-pro-crown {
+  display: none !important;
+}
+
 /* Lists */
 .editor-rich-content ul,
 .card-note-body ul {
@@ -4550,4 +4555,9 @@ body.dock-tucked .color-spine:not(:hover) {
   height: 13px;
   object-fit: contain;
   pointer-events: none;
+}
+
+body.plan-pro .pro-crown-badge,
+body.plan-pro .swatch-pro-crown {
+  display: none !important;
 }
