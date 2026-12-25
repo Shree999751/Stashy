@@ -491,8 +491,10 @@ html, body {
   min-width: 40px;
   max-width: 40px;
   height: 12px;
+  padding: 0;
   border-radius: 0 0 6px 6px;
   transition: height 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              width 200ms cubic-bezier(0.16, 1, 0.3, 1),
               background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
               padding 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -504,9 +506,10 @@ body.editor-open .dock-edge-top-left .color-spine.active:not(.force-tucked),
 .dock-edge-top-right .color-spine:focus-visible,
 body.editor-open .dock-edge-top-right .color-spine.active:not(.force-tucked) {
   width: auto;
-  min-width: 112px;
-  max-width: 116px;
-  height: 40px;
+  min-width: 116px;
+  max-width: 160px;
+  height: 38px;
+  padding: 0 12px;
   border-radius: 0 0 6px 6px;
   box-shadow: inset 0 -3px 0 var(--accent);
 }
@@ -574,8 +577,10 @@ body.editor-open .dock-edge-top-right .color-spine.active:not(.force-tucked) {
   min-width: 40px;
   max-width: 40px;
   height: 12px;
+  padding: 0;
   border-radius: 6px 6px 0 0;
   transition: height 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              width 200ms cubic-bezier(0.16, 1, 0.3, 1),
               background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
               padding 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -587,9 +592,10 @@ body.editor-open .dock-edge-bottom-left .color-spine.active:not(.force-tucked),
 .dock-edge-bottom-right .color-spine:focus-visible,
 body.editor-open .dock-edge-bottom-right .color-spine.active:not(.force-tucked) {
   width: auto;
-  min-width: 112px;
-  max-width: 116px;
-  height: 40px;
+  min-width: 116px;
+  max-width: 160px;
+  height: 38px;
+  padding: 0 12px;
   border-radius: 6px 6px 0 0;
   box-shadow: inset 0 3px 0 var(--accent);
 }
@@ -792,8 +798,7 @@ body.dock-tucked .color-spine:not(:hover) {
   overflow: hidden;
 }
 
-.color-spine.active .color-spine-content,
-.color-spine[aria-selected="true"] .color-spine-content,
+body.editor-open .color-spine.active:not(.force-tucked) .color-spine-content,
 .color-spine:hover .color-spine-content,
 .color-spine:focus-visible .color-spine-content {
   opacity: 1;
