@@ -4336,6 +4336,28 @@ body.plan-pro .swatch-pro-crown {
   background: #fef2f2;
 }
 
+.editor-drag-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 24px;
+  font-size: 13px;
+  letter-spacing: -1px;
+  opacity: 0.45;
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.editor-drag-grip:hover {
+  opacity: 0.9;
+}
+
+.editor-drag-grip:active {
+  cursor: grabbing;
+}
+
 /* Lists */
 .editor-rich-content ul,
 .card-note-body ul {
@@ -4577,4 +4599,26 @@ body.plan-pro .swatch-pro-crown {
   color: #dc2626;
   border-color: #fecaca;
   background: #fef2f2;
+}
+
+.editor-drag-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 24px;
+  font-size: 13px;
+  letter-spacing: -1px;
+  opacity: 0.45;
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.editor-drag-grip:hover {
+  opacity: 0.9;
+}
+
+.editor-drag-grip:active {
+  cursor: grabbing;
 }

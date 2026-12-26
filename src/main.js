@@ -284,11 +284,11 @@ function loadLocalState() {
     persistState();
   }
 
-  // Purge any stale customPosition so default position and size snap cleanly to the screen edge dock
+  // Purge stale customPosition from unpinned notes; keep pinned notes where the user dragged them
   if (Array.isArray(notes)) {
     let touched = false;
     notes.forEach(n => {
-      if (n.customPosition) {
+      if (!n.pinned && n.customPosition) {
         delete n.customPosition;
         touched = true;
       }
@@ -1805,7 +1805,8 @@ function createNoteListRowElement(note) {
 
   const labelText = settings.labels[note.color] || '';
   const timeText = formatRelativeTime(note.updated_at);
-  const firstLine = (note.content.split('\n')[0] || '').replace(/^[#-]\s*/, '');
+  const plain = note.content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const firstLine = (plain.split('\n')[0] || '').replace(/^[#-]\s*/, '');
   const isMono = settings.font === 'font-mono' || note.font === 'font-mono';
   const snippetHtml = isMono ? highlightCodeSyntax(firstLine) : escapeHtml(firstLine);
 
@@ -2066,6 +2067,7 @@ function setupEditorDragAndResize() {
     if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.editor-note-nav')) return;
 
     isDragging = true;
+    tauriInvoke('set_interactive_rects', { rects: [], fullCapture: true });
     dragStartX = e.clientX;
     dragStartY = e.clientY;
 
@@ -2124,6 +2126,7 @@ function setupEditorDragAndResize() {
           persistState();
         }
       }
+      syncInteractiveRects();
     };
 
     window.addEventListener('mousemove', onMouseMove);
